@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Galácticos — Login</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+
+    <!-- Language switcher: only affects the Accept-Language header sent to the API, not page text -->
+    <div class="auth-lang-switch" id="langSwitch">
+      <button type="button" class="auth-lang-switch__toggle" id="langSwitchToggle">
+        <img id="langSwitchFlag" src="../assets/images/en.png" alt="English flag" />
+        <span id="langSwitchCode">EN</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="auth-lang-switch__menu" id="langSwitchMenu"></div>
+    </div>
+
+    <!-- ================= LEFT: static brand panel — do not change per auth page ================= -->
+    <div class="auth-brand">
+      <div class="auth-brand__logo">
+        <img src="../assets/images/logo.png" alt="MK Galácticos logo" />
+        <div class="auth-brand__logo-text">
+          <strong>MK</strong>
+          <span>GALÁCTICOS</span>
+        </div>
+      </div>
+
+      <div class="auth-brand__art">
+        <span class="auth-brand__deco auth-brand__deco--sm"></span>
+        <span class="auth-brand__deco auth-brand__deco--lg"></span>
+        <span class="auth-brand__deco auth-brand__deco--dark"></span>
+        <span class="auth-brand__deco auth-brand__deco--dark2"></span>
+        <span class="auth-brand__sparkle"></span>
+        <svg class="auth-brand__ring" viewBox="0 0 340 340" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringFade" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#f2b632" stop-opacity="0" />
+              <stop offset="18%" stop-color="#f6c657" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#f2b632" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#f2b632" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="170" cy="170" rx="128" ry="162" fill="none" stroke="url(#ringFade)" stroke-width="2.5" transform="rotate(-16 170 170)" />
+        </svg>
+        <img src="../assets/images/MK_character.png" alt="MK Galácticos mascot holding jerseys" />
+      </div>
+
+      <div class="auth-brand__features">
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <strong>Premium Quality</strong>
+          <span>Top materials</span>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          <strong>Exclusive Designs</strong>
+          <span>Unique &amp; limited</span>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l4 3 4-6 4 6 4-3-2 10H6L4 8z"/></svg>
+          <strong>Made for Fans</strong>
+          <span>By fans, for fans</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RIGHT: dynamic panel — this is the part that changes per auth page ================= -->
+    <div class="auth-panel">
+
+      <!-- ---------- Login view ---------- -->
+      <div id="loginView">
+        <h1 class="auth-panel__heading">Welcome to <span>MK Galácticos</span></h1>
+        <p class="auth-panel__subtitle">Sign in to continue to your account</p>
+
+        <button type="button" class="auth-btn-google" id="googleLoginBtn">
+          <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.5 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.4 5.1 29.5 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.4-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l6-6C34.4 5.1 29.5 3 24 3c-7.7 0-14.4 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 45c5.3 0 10.1-1.8 13.9-5l-6.4-5.4C29.4 36 26.9 37 24 37c-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.5 40.6 16.2 45 24 45z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3 5.3-5.6 6.9l6.4 5.4C39.7 37.3 43 31.4 43 24c0-1.4-.1-2.7-.4-3.5z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider">OR</div>
+
+        <form id="loginForm" novalidate>
+          <div class="auth-field">
+            <label for="email">Email</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+              <input type="email" id="email" name="email" placeholder="Enter your email" required />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+              <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="6" />
+              <button type="button" class="auth-toggle-visibility" id="togglePassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row-between">
+            <label class="auth-remember">
+              <input type="checkbox" id="rememberme" name="rememberme" checked />
+              Remember me
+            </label>
+            <a href="#" class="auth-link" id="forgotPasswordLink">Forgot password?</a>
+          </div>
+
+          <div class="auth-error" id="authError"></div>
+
+          <button type="submit" class="auth-submit" id="loginSubmitBtn">
+            <span id="loginSubmitLabel">Login</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="register.html">Sign up here →</a>
+        </p>
+      </div>
+
+      <!-- ---------- Forgot password view (3 steps) ---------- -->
+      <div id="forgotView" style="display: none;">
+
+        <div class="fp-timeline">
+          <div class="fp-timeline__step" data-step="request">
+            <div class="fp-timeline__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+            </div>
+            <span class="fp-timeline__label">Request</span>
+          </div>
+          <div class="fp-timeline__line"></div>
+          <div class="fp-timeline__step" data-step="otp">
+            <div class="fp-timeline__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a3 3 0 106 0 3 3 0 00-6 0z"/><path d="M14.5 9.5l4-4a2.5 2.5 0 013.5 3.5l-1 1-1.5-1.5-1.5 1.5"/></svg>
+            </div>
+            <span class="fp-timeline__label">Reset Link</span>
+          </div>
+          <div class="fp-timeline__line"></div>
+          <div class="fp-timeline__step" data-step="password">
+            <div class="fp-timeline__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            </div>
+            <span class="fp-timeline__label">New Password</span>
+          </div>
+        </div>
+
+        <!-- Step 1: request the code -->
+        <div class="fp-step" id="fpStepRequest">
+          <p class="fp-step-badge">Step 1 of 3</p>
+          <h1 class="auth-panel__heading fp-center">Request Reset Link</h1>
+          <p class="auth-panel__subtitle fp-center">Enter the email address associated with your account and we'll send you a code.</p>
+
+          <div class="auth-field">
+            <label for="fpEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+              <input type="email" id="fpEmail" placeholder="Enter your email address" required />
+            </div>
+          </div>
+
+          <div class="auth-error" id="fpRequestError"></div>
+
+          <button type="button" class="auth-submit" id="fpRequestBtn">
+            <span id="fpRequestBtnLabel">Send Reset Link</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="auth-divider">OR</div>
+
+          <a href="#" class="fp-back-btn" id="fpBackToLoginFromRequest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+            Back to Login
+          </a>
+        </div>
+
+        <!-- Step 2: enter the OTP -->
+        <div class="fp-step" id="fpStepOtp" style="display: none;">
+          <p class="fp-step-badge">Step 2 of 3</p>
+          <h1 class="auth-panel__heading fp-center">Enter the Code</h1>
+          <p class="auth-panel__subtitle fp-center">We sent a 6-digit code to your email.</p>
+
+          <div class="fp-neutral-msg" id="fpNeutralMsg" style="display: none;"></div>
+
+          <div class="auth-field">
+            <label class="fp-center-label">Verification Code</label>
+            <div class="fp-otp-group" id="fpOtpGroup">
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="0" />
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="1" />
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="2" />
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="3" />
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="4" />
+              <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" data-index="5" />
+            </div>
+          </div>
+
+          <div class="auth-error" id="fpOtpError"></div>
+
+          <button type="button" class="auth-submit" id="fpOtpBtn">
+            <span id="fpOtpBtnLabel">Verify Code</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="auth-divider">OR</div>
+
+          <a href="#" class="fp-back-btn" id="fpBackToLoginFromOtp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+            Back to Login
+          </a>
+        </div>
+
+        <!-- Step 3: set the new password -->
+        <div class="fp-step" id="fpStepPassword" style="display: none;">
+          <p class="fp-step-badge">Step 3 of 3</p>
+          <h1 class="auth-panel__heading fp-center">Set a New Password</h1>
+          <p class="auth-panel__subtitle fp-center">Make it something you'll remember.</p>
+
+          <div class="auth-field">
+            <label for="fpNewPassword">New Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+              <input type="password" id="fpNewPassword" placeholder="Enter new password" required minlength="6" />
+              <button type="button" class="auth-toggle-visibility" id="fpToggleNewPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="fpConfirmPassword">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+              <input type="password" id="fpConfirmPassword" placeholder="Re-enter new password" required minlength="6" />
+              <button type="button" class="auth-toggle-visibility" id="fpToggleConfirmPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-error" id="fpPasswordError"></div>
+
+          <button type="button" class="auth-submit" id="fpPasswordBtn">
+            <span id="fpPasswordBtnLabel">Reset Password</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Success popup shown after a completed password reset -->
+  <div class="fp-modal-overlay" id="fpSuccessModal" style="display: none;">
+    <div class="fp-modal">
+      <div class="fp-modal__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <p class="fp-modal__message" id="fpSuccessMessage">Your password has been reset.</p>
+      <button type="button" class="auth-submit" id="fpSuccessContinueBtn">Continue to login</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/lang-switch.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/forgot-password.js"></script>
+</body>
+</html>

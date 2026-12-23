@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/notifications.css" />
+</head>
+<body data-page="notifications">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Notifications & Support Inbox</h1>
+          <p>Customer inquiries, contact requests, and store operational messages.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== KPIs ===== -->
+        <section class="stat-grid" aria-label="Message stats">
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="bell"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Inquiries</span>
+              <strong class="kpi__value" id="kpiTotalMsg">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon kpi__icon--red" data-icon="mail"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Pending Action</span>
+              <strong class="kpi__value is-red" id="kpiPendingMsg">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Handled & Resolved</span>
+              <strong class="kpi__value is-green" id="kpiHandledMsg">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search sender, email, or message..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fHandled">Status</label>
+            <select class="input" id="fHandled">
+              <option value="">All Messages</option>
+              <option value="false">Pending Action</option>
+              <option value="true">Handled & Resolved</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Message List ===== -->
+        <section class="card panel">
+          <div class="panel__head">
+            <h2>Inbox Messages</h2>
+            <span style="font-size: 0.85rem; color: var(--text-dim);" id="inboxSubtitle">Showing messages</span>
+          </div>
+
+          <div id="msgLoading" class="table-state" style="padding: 40px 0;">Loading messages…</div>
+          <div id="msgEmpty" class="table-state" style="padding: 40px 0;" hidden>No messages found.</div>
+          <div id="msgListWrap" hidden></div>
+
+          <!-- Pagination -->
+          <div class="table-foot" id="msgPaginationWrap" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;" hidden>
+            <span style="font-size: 0.85rem; color: var(--text-dim);" id="msgPageInfo">Showing 0 of 0</span>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn--sm btn--outline" id="prevMsgPageBtn">Previous</button>
+              <button type="button" class="btn btn--sm btn--outline" id="nextMsgPageBtn">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== View & Reply Modal ===== -->
+  <dialog class="modal" id="msgModal">
+    <div class="modal__dialog modal__dialog--md">
+      <div class="modal__head">
+        <h2>Customer Inquiry</h2>
+        <button type="button" class="icon-btn modal__close" id="closeMsgModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" id="msgModalBody" style="display: flex; flex-direction: column; gap: 16px; max-height: 520px; overflow-y: auto;">
+        <div class="table-state">Loading message…</div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="closeMsgBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/notifications/notifications-list.js"></script>
+</body>
+</html>

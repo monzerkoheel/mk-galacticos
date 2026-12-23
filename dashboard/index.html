@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      const u = JSON.parse(localStorage.getItem('mk_user_info') || 'null');
+      const t = localStorage.getItem('mk_access_token');
+      const rt = localStorage.getItem('mk_refresh_token');
+      if ((!t && !rt) || (u && u.userRole === 'Customer')) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('../site/index.html');
+      } else if (!u || !u.userRole || !t) {
+        document.documentElement.style.visibility = 'hidden';
+      }
+    } catch {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard-theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard-home.css" />
+</head>
+<body data-page="dashboard">
+
+  <div class="app">
+    <!-- filled by js/layout.js (same on every dashboard page) -->
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Dashboard</h1>
+          <p id="welcomeText">Welcome back! Here's what's happening with your store today.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="dateRange"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page is-loading" id="page">
+
+        <!-- ===== KPIs ===== -->
+        <section class="kpi-grid" aria-label="Key numbers">
+          <article class="card kpi" data-kpi="totalRevenue">
+            <div class="kpi__icon" data-icon="dollar"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Revenue</span>
+              <strong class="kpi__value sk">$0.00</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="totalOrders">
+            <div class="kpi__icon" data-icon="bag"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Orders</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="totalCustomers">
+            <div class="kpi__icon" data-icon="users"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Customers</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="totalProducts">
+            <div class="kpi__icon" data-icon="shirt"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Products</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+
+          <article class="card kpi" data-kpi="fanRequests">
+            <div class="kpi__icon kpi__icon--red" data-icon="heart"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Fan Requests</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="activeCoupons">
+            <div class="kpi__icon" data-icon="ticket"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active Coupons</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0 new this period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="pendingOrders">
+            <div class="kpi__icon" data-icon="clock"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Pending Orders</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">0.0% vs previous period</span>
+            </div>
+          </article>
+          <article class="card kpi" data-kpi="lowStock">
+            <div class="kpi__icon" data-icon="cube"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Low Stock Products</span>
+              <strong class="kpi__value sk">0</strong>
+              <span class="kpi__delta sk">Needs restocking</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Charts + quick actions ===== -->
+        <section class="charts-row">
+          <article class="card panel sales-card">
+            <div class="panel__head">
+              <h2>Sales Overview</h2>
+              <select class="select" id="salesRange" aria-label="Sales range">
+                <option value="Last7Days">Last 7 days</option>
+                <option value="Last30Days">Last 30 days</option>
+                <option value="Last12Months">Last 12 months</option>
+              </select>
+            </div>
+            <div class="chart" id="salesChart"></div>
+          </article>
+
+          <article class="card panel revenue-card">
+            <div class="panel__head"><h2>Revenue by Category</h2></div>
+            <div class="revenue">
+              <div class="donut" id="revenueDonut"></div>
+              <ul class="legend" id="revenueLegend"></ul>
+            </div>
+            <p class="revenue__note" id="revenueNote"></p>
+          </article>
+
+          <article class="card panel quick-card">
+            <div class="panel__head"><h2>Quick Actions</h2></div>
+            <div class="quick-list">
+              <a class="quick-link" href="pages/product-edit.html"><span data-icon="plusCircle"></span>Add Product<span data-icon="chevronRight"></span></a>
+              <a class="quick-link" href="pages/collection-edit.html"><span data-icon="folder"></span>Create Collection<span data-icon="chevronRight"></span></a>
+              <a class="quick-link" href="pages/coupons.html?action=create"><span data-icon="ticket"></span>Create Coupon<span data-icon="chevronRight"></span></a>
+              <a class="quick-link" href="pages/fan-requests.html?status=pending"><span data-icon="heart"></span>Pending Fan Requests<span data-icon="chevronRight"></span></a>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Lists ===== -->
+        <section class="lists-row">
+          <article class="card panel orders-card">
+            <div class="panel__head">
+              <h2>Recent Orders</h2>
+              <a class="btn btn--sm" href="pages/orders.html">View All</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Status</th><th class="num">Total</th></tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card panel">
+            <div class="panel__head">
+              <h2>Latest Fan Requests</h2>
+              <a class="btn btn--sm" href="pages/fan-requests.html">View All</a>
+            </div>
+            <ul class="row-list" id="fanList"></ul>
+          </article>
+
+          <article class="card panel">
+            <div class="panel__head">
+              <h2>Low Stock Products</h2>
+              <a class="btn btn--sm" href="pages/products.html?stockFilter=LowStock">View All</a>
+            </div>
+            <ul class="row-list" id="stockList"></ul>
+          </article>
+        </section>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard-home.js"></script>
+</body>
+</html>

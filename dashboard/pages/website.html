@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Customizer — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/website.css" />
+</head>
+<body data-page="website">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Website Customizer</h1>
+          <p>Design and customize storefront banners, featured collections, and promotional sections.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <a class="btn btn--sm btn--gold-outline" id="previewBtn" href="../../site/index.html" target="_blank">
+              <span data-icon="eye"></span> Live Store
+            </a>
+            <button type="button" class="btn btn--sm btn--gold" id="saveBtn">
+              <span data-icon="check"></span> Save Changes
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== Category Navigation Tabs ===== -->
+        <nav class="ws-tabs" aria-label="Website sections">
+          <button type="button" class="ws-tab-btn is-active" data-tab="home">
+            <span data-icon="home"></span> Home Page
+          </button>
+          <button type="button" class="ws-tab-btn" data-tab="shipping">
+            <span data-icon="truck"></span> Returns & Shipping
+          </button>
+        </nav>
+
+        <!-- ===== Multi-Language Editing Toolbar ===== -->
+        <div class="ws-lang-bar">
+          <div class="ws-lang-bar__info">
+            <span data-icon="globe"></span>
+            <span>Editing Language:</span>
+            <small style="color:var(--text-dim)">(Switch to customize text for Arabic, English, or Spanish)</small>
+          </div>
+          <div class="ws-lang-switch">
+            <button type="button" class="ws-lang-btn is-active" data-edit-lang="en">🇬🇧 English</button>
+            <button type="button" class="ws-lang-btn" data-edit-lang="ar">🇪🇬 العربية</button>
+            <button type="button" class="ws-lang-btn" data-edit-lang="es">🇪🇸 Español</button>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             TAB 1: HOME PAGE
+             ======================================================== -->
+        <div class="ws-panel" id="panelHome">
+
+          <!-- 1. HERO BANNER CARD -->
+          <section class="ws-card">
+            <div class="ws-card__head">
+              <div class="ws-card__title">
+                <h2><span data-icon="image"></span> Hero Banner & Spotlight Card</h2>
+                <p>Customize the main hero slider, dark/light banner visuals, floating spotlight card, and linked product.</p>
+              </div>
+              <span class="ws-card__badge">Hero Section</span>
+            </div>
+
+            <div class="ws-split">
+              <!-- Left: Controls -->
+              <div class="ws-form-col">
+                <div class="ws-form-grid">
+                  <!-- Dark Banner -->
+                  <div class="ws-field">
+                    <label>Dark Theme Banner</label>
+                    <div class="ws-img-picker">
+                      <div class="ws-img-picker__preview" id="heroDarkPreviewWrap">
+                        <img id="heroDarkPreview" src="" alt="Dark banner preview" />
+                      </div>
+                      <div class="ws-img-picker__actions">
+                        <input type="text" class="input" id="heroDarkInput" placeholder="Image file or URL" />
+                        <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                          <span data-icon="upload"></span>
+                          <input type="file" id="heroDarkFile" accept="image/*" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Light Banner -->
+                  <div class="ws-field" id="heroLightField">
+                    <label>Light Theme Banner</label>
+                    <div class="ws-img-picker">
+                      <div class="ws-img-picker__preview" id="heroLightPreviewWrap">
+                        <img id="heroLightPreview" src="" alt="Light banner preview" />
+                      </div>
+                      <div class="ws-img-picker__actions">
+                        <input type="text" class="input" id="heroLightInput" placeholder="Image file or URL" />
+                        <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                          <span data-icon="upload"></span>
+                          <input type="file" id="heroLightFile" accept="image/*" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Link Both Checkbox -->
+                <label class="ws-checkbox-row">
+                  <input type="checkbox" id="heroSameImage" />
+                  <span>Use Dark Banner for Light Mode as well (Same Image)</span>
+                </label>
+
+                <!-- Floating Card Details -->
+                <div class="ws-form-grid">
+                  <div class="ws-field">
+                    <label for="heroBadge">Card Badge</label>
+                    <input type="text" class="input" id="heroBadge" placeholder="e.g. NEW KIT" />
+                  </div>
+                  <div class="ws-field">
+                    <label for="heroName">Player / Main Title</label>
+                    <input type="text" class="input" id="heroName" placeholder="e.g. Mbappé" />
+                  </div>
+                  <div class="ws-field">
+                    <label for="heroNumber">Number / Tag</label>
+                    <input type="text" class="input" id="heroNumber" placeholder="e.g. #10" />
+                  </div>
+                  <div class="ws-field">
+                    <label for="heroCta">Button CTA Text</label>
+                    <input type="text" class="input" id="heroCta" placeholder="e.g. Shop Now" />
+                  </div>
+                  <div class="ws-field ws-form-grid--full">
+                    <label for="heroSubtitle">Subtitle / Season</label>
+                    <input type="text" class="input" id="heroSubtitle" placeholder="e.g. Real Madrid 2025/26" />
+                  </div>
+                  <div class="ws-field ws-form-grid--full">
+                    <label for="heroProductSelect">
+                      <span>Linked Product</span>
+                      <small style="color:var(--gold);font-weight:normal">(Directs "Shop Now" to this product)</small>
+                    </label>
+                    <select class="input select" id="heroProductSelect">
+                      <option value="">Default (All Products Page)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Live Interactive Preview -->
+              <div class="ws-preview-box">
+                <div class="ws-preview-head">
+                  <span>Live Banner Preview</span>
+                  <div class="ws-theme-switch">
+                    <button type="button" class="ws-theme-btn is-active" data-preview-theme="dark">Dark</button>
+                    <button type="button" class="ws-theme-btn" data-preview-theme="light">Light</button>
+                  </div>
+                </div>
+
+                <div class="ws-hero-replica" id="heroReplica" data-preview-theme="dark">
+                  <div class="ws-hero-card-replica">
+                    <span class="badge" id="previewBadge">NEW KIT</span>
+                    <h4>
+                      <span id="previewName">Mbappé</span>
+                      <span id="previewNumber">#10</span>
+                    </h4>
+                    <p id="previewSubtitle">Real Madrid 2025/26</p>
+                    <span class="btn-mini" id="previewCta">Shop Now →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. COLLECTIONS MINIATURE GRID CARD -->
+          <section class="ws-card">
+            <div class="ws-card__head">
+              <div class="ws-card__title">
+                <h2><span data-icon="folder"></span> Shop by Collection (Interactive Grid)</h2>
+                <p>Configure which collections appear in each of the 4 home page tiles. Duplicates are strictly prevented.</p>
+              </div>
+              <span class="ws-card__badge">Collections</span>
+            </div>
+
+            <div class="ws-alert-duplicate" id="duplicateAlert" hidden>
+              <span data-icon="alert"></span>
+              <span>Duplicate detected! Each collection can only be featured once across the 4 tiles.</span>
+            </div>
+
+            <!-- Exact 4-tile grid replica -->
+            <div class="ws-collections-mini-grid" id="collectionsMiniGrid">
+
+              <!-- Tile A (Left / Tall) -->
+              <div class="ws-tile-slot ws-tile-slot--a" data-slot-key="tileA">
+                <div class="ws-tile-slot__badge">
+                  <span>Tile A</span>
+                  <span class="slot-tag">Tall (Left)</span>
+                </div>
+                <div class="ws-tile-slot__preview" id="slotPreview_tileA">
+                  <img class="ws-tile-slot__img" id="slotImg_tileA" src="" alt="" />
+                  <div class="ws-tile-slot__info">
+                    <h5 id="slotTitle_tileA">Select Collection</h5>
+                    <p id="slotText_tileA"></p>
+                  </div>
+                </div>
+                <div class="ws-tile-slot__control">
+                  <label for="slotSelect_tileA">Assigned Collection</label>
+                  <select class="input select slot-picker" id="slotSelect_tileA" data-slot="tileA"></select>
+                </div>
+              </div>
+
+              <!-- Tile B (Top Center / Wide) -->
+              <div class="ws-tile-slot ws-tile-slot--b" data-slot-key="tileB">
+                <div class="ws-tile-slot__badge">
+                  <span>Tile B</span>
+                  <span class="slot-tag">Wide (Top Center)</span>
+                </div>
+                <div class="ws-tile-slot__preview" id="slotPreview_tileB">
+                  <img class="ws-tile-slot__img" id="slotImg_tileB" src="" alt="" />
+                  <div class="ws-tile-slot__info">
+                    <h5 id="slotTitle_tileB">Select Collection</h5>
+                    <p id="slotText_tileB"></p>
+                  </div>
+                </div>
+                <div class="ws-tile-slot__control">
+                  <label for="slotSelect_tileB">Assigned Collection</label>
+                  <select class="input select slot-picker" id="slotSelect_tileB" data-slot="tileB"></select>
+                </div>
+              </div>
+
+              <!-- Tile W (Bottom Center / Wide) -->
+              <div class="ws-tile-slot ws-tile-slot--w" data-slot-key="tileW">
+                <div class="ws-tile-slot__badge">
+                  <span>Tile W</span>
+                  <span class="slot-tag">Wide (Bottom Center)</span>
+                </div>
+                <div class="ws-tile-slot__preview" id="slotPreview_tileW">
+                  <img class="ws-tile-slot__img" id="slotImg_tileW" src="" alt="" />
+                  <div class="ws-tile-slot__info">
+                    <h5 id="slotTitle_tileW">Women's Collection</h5>
+                    <p id="slotText_tileW">Tailored cuts for queens.</p>
+                  </div>
+                </div>
+                <div class="ws-tile-slot__control">
+                  <label for="slotSelect_tileW">Assigned Collection</label>
+                  <select class="input select slot-picker" id="slotSelect_tileW" data-slot="tileW"></select>
+                </div>
+              </div>
+
+              <!-- Tile C (Right / Tall) -->
+              <div class="ws-tile-slot ws-tile-slot--c" data-slot-key="tileC">
+                <div class="ws-tile-slot__badge">
+                  <span>Tile C</span>
+                  <span class="slot-tag">Tall (Right)</span>
+                </div>
+                <div class="ws-tile-slot__preview" id="slotPreview_tileC">
+                  <img class="ws-tile-slot__img" id="slotImg_tileC" src="" alt="" />
+                  <div class="ws-tile-slot__info">
+                    <h5 id="slotTitle_tileC">Select Collection</h5>
+                    <p id="slotText_tileC"></p>
+                  </div>
+                </div>
+                <div class="ws-tile-slot__control">
+                  <label for="slotSelect_tileC">Assigned Collection</label>
+                  <select class="input select slot-picker" id="slotSelect_tileC" data-slot="tileC"></select>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 3. PROMO BANNERS CARD -->
+          <section class="ws-card">
+            <div class="ws-card__head">
+              <div class="ws-card__title">
+                <h2><span data-icon="star"></span> Promotional Banners</h2>
+                <p>Edit images, headlines, and call-to-actions for Fan Requests and Exclusive Drops banners.</p>
+              </div>
+              <span class="ws-card__badge">Promos</span>
+            </div>
+
+            <div class="ws-promo-grid">
+              <!-- Fan Requests -->
+              <div class="ws-promo-card">
+                <div class="ws-promo-card__head">
+                  <h3>Fan Requests Banner</h3>
+                  <span class="ws-card__badge">Card 1</span>
+                </div>
+
+                <div class="ws-promo-preview ws-promo-preview--fan" id="fanPreviewBox">
+                  <div class="ws-promo-preview__text">
+                    <h5 id="fanPreviewTitle">Fan Requests</h5>
+                    <p id="fanPreviewText">Can't find your favorite kit? Tell us what you want, we'll make it happen.</p>
+                    <span class="btn-mini" id="fanPreviewCta">Request Now</span>
+                  </div>
+                  <img id="fanPreviewImg" src="" alt="Fan jersey" />
+                </div>
+
+                <div class="ws-field">
+                  <label>Jersey / Visual Image</label>
+                  <div class="ws-img-picker__actions">
+                    <input type="text" class="input" id="promoFanInput" placeholder="Image file or URL" />
+                    <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                      <span data-icon="upload"></span>
+                      <input type="file" id="promoFanFile" accept="image/*" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ws-field">
+                  <label for="promoFanTitle">Banner Title</label>
+                  <input type="text" class="input" id="promoFanTitle" placeholder="Fan Requests" />
+                </div>
+                <div class="ws-field">
+                  <label for="promoFanText">Description Text</label>
+                  <textarea class="input" id="promoFanText" rows="2" placeholder="Tell us what you want..."></textarea>
+                </div>
+                <div class="ws-field">
+                  <label for="promoFanCta">Button CTA Text</label>
+                  <input type="text" class="input" id="promoFanCta" placeholder="Request Now" />
+                </div>
+              </div>
+
+              <!-- Exclusive Drops -->
+              <div class="ws-promo-card">
+                <div class="ws-promo-card__head">
+                  <h3>Exclusive Drops Banner</h3>
+                  <span class="ws-card__badge">Card 2</span>
+                </div>
+
+                <div class="ws-promo-preview ws-promo-preview--drops" id="dropsPreviewBox">
+                  <div class="ws-promo-preview__text">
+                    <h5 id="dropsPreviewTitle">Exclusive Drops</h5>
+                    <p id="dropsPreviewText">Limited editions. Unique designs. Only at MK Galácticos.</p>
+                    <span class="btn-mini" id="dropsPreviewCta">Discover Now</span>
+                  </div>
+                  <img id="dropsPreviewImg" src="" alt="Exclusive drop jersey" />
+                </div>
+
+                <div class="ws-field">
+                  <label>Jersey / Visual Image</label>
+                  <div class="ws-img-picker__actions">
+                    <input type="text" class="input" id="promoDropsInput" placeholder="Image file or URL" />
+                    <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                      <span data-icon="upload"></span>
+                      <input type="file" id="promoDropsFile" accept="image/*" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ws-field">
+                  <label for="promoDropsTitle">Banner Title</label>
+                  <input type="text" class="input" id="promoDropsTitle" placeholder="Exclusive Drops" />
+                </div>
+                <div class="ws-field">
+                  <label for="promoDropsText">Description Text</label>
+                  <textarea class="input" id="promoDropsText" rows="2" placeholder="Limited editions..."></textarea>
+                </div>
+                <div class="ws-field">
+                  <label for="promoDropsCta">Button CTA Text</label>
+                  <input type="text" class="input" id="promoDropsCta" placeholder="Discover Now" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ========================================================
+             TAB 2: RETURNS & SHIPPING PAGE
+             ======================================================== -->
+        <div class="ws-panel" id="panelShipping" hidden>
+          <section class="ws-card">
+            <div class="ws-card__head">
+              <div class="ws-card__title">
+                <h2><span data-icon="truck"></span> Returns & Shipping Hero Banner</h2>
+                <p>Customize the banner visual (Dark/Light packaging box), title, badge, and intro text for the Returns & Shipping page.</p>
+              </div>
+              <span class="ws-card__badge">Returns & Shipping</span>
+            </div>
+
+            <div class="ws-split">
+              <!-- Left: Controls -->
+              <div class="ws-form-col">
+                <div class="ws-form-grid">
+                  <!-- Dark Banner -->
+                  <div class="ws-field">
+                    <label>Dark Theme Banner</label>
+                    <div class="ws-img-picker">
+                      <div class="ws-img-picker__preview" id="shipDarkPreviewWrap">
+                        <img id="shipDarkPreview" src="" alt="Dark shipping banner" />
+                      </div>
+                      <div class="ws-img-picker__actions">
+                        <input type="text" class="input" id="shipDarkInput" placeholder="Image file or URL" />
+                        <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                          <span data-icon="upload"></span>
+                          <input type="file" id="shipDarkFile" accept="image/*" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Light Banner -->
+                  <div class="ws-field" id="shipLightField">
+                    <label>Light Theme Banner</label>
+                    <div class="ws-img-picker">
+                      <div class="ws-img-picker__preview" id="shipLightPreviewWrap">
+                        <img id="shipLightPreview" src="" alt="Light shipping banner" />
+                      </div>
+                      <div class="ws-img-picker__actions">
+                        <input type="text" class="input" id="shipLightInput" placeholder="Image file or URL" />
+                        <label class="btn btn--sm btn--gold-outline" style="margin:0;cursor:pointer">
+                          <span data-icon="upload"></span>
+                          <input type="file" id="shipLightFile" accept="image/*" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Link Both Checkbox -->
+                <label class="ws-checkbox-row">
+                  <input type="checkbox" id="shipSameImage" />
+                  <span>Use Dark Banner for Light Mode as well</span>
+                </label>
+
+                <!-- Shipping Header details -->
+                <div class="ws-form-grid">
+                  <div class="ws-field ws-form-grid--full">
+                    <label for="shipBadge">Badge Text</label>
+                    <input type="text" class="input" id="shipBadge" placeholder="e.g. MK Galácticos Exclusive" />
+                  </div>
+                  <div class="ws-field ws-form-grid--full">
+                    <label for="shipTitle">Main Title</label>
+                    <input type="text" class="input" id="shipTitle" placeholder="e.g. Returns & Shipping" />
+                  </div>
+                  <div class="ws-field ws-form-grid--full">
+                    <label for="shipSubtitle">Intro Description</label>
+                    <textarea class="input" id="shipSubtitle" rows="3" placeholder="We want you to be 100% satisfied..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Live Interactive Preview -->
+              <div class="ws-preview-box">
+                <div class="ws-preview-head">
+                  <span>Shipping Banner Preview</span>
+                  <div class="ws-theme-switch">
+                    <button type="button" class="ws-theme-btn is-active" data-ship-preview-theme="dark">Dark</button>
+                    <button type="button" class="ws-theme-btn" data-ship-preview-theme="light">Light</button>
+                  </div>
+                </div>
+
+                <div class="ws-hero-replica" id="shipReplica" data-preview-theme="dark">
+                  <div class="ws-hero-card-replica" style="width:70%;max-width:280px">
+                    <span class="badge" id="shipPreviewBadge">MK Galácticos Exclusive</span>
+                    <h4 id="shipPreviewTitle">Returns & Shipping</h4>
+                    <p id="shipPreviewSubtitle">We want you to be 100% satisfied with your order.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/website/website-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Details — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/product-edit.css" />
+  <link rel="stylesheet" href="../css/orders.css" />
+  <link rel="stylesheet" href="../css/order-details.css" />
+</head>
+<body data-page="orders">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <a class="back-link" href="orders.html"><span data-icon="arrowLeft"></span>Back to Orders</a>
+          <div class="order-topbar-meta">
+            <h1 id="orderTitle">Order Details</h1>
+            <span id="orderStatusBadge" class="order-badge-status" hidden></span>
+          </div>
+          <p id="orderSubtitle">&nbsp;</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div class="editor-actions" id="orderActions">
+            <button type="button" class="btn btn--gold-outline" id="sendInvoiceBtn" disabled>
+              <span data-icon="receipt"></span><span>Send Invoice</span>
+            </button>
+            <button type="button" class="btn btn--danger-outline" id="cancelOrderBtn" disabled>
+              <span data-icon="trash"></span><span>Cancel Order</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice" id="pageNotice" hidden></div>
+
+      <main class="page" id="pageMain">
+        <div id="orderLoading" class="table-state" style="padding: 60px 0;">Loading order details…</div>
+
+        <div id="orderContent" class="order-layout" hidden>
+          <!-- Main Content Column -->
+          <div class="order-col-main">
+            <!-- Order Items Card -->
+            <section class="card panel">
+              <div class="panel__head">
+                <h2><span data-icon="bag"></span> Order Items (<span id="itemsCount">0</span>)</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="order-items-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Attributes</th>
+                      <th style="text-align: right;">Price</th>
+                      <th style="text-align: center;">Qty</th>
+                      <th style="text-align: right;">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="itemsTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Legend Card Showcase (Conditional) -->
+            <section class="card panel legend-card-panel" id="legendCardSection" hidden>
+              <div class="legend-card-header">
+                <div class="legend-card-title">
+                  <span data-icon="star"></span>
+                  <span>MK Galácticos Collector's Legend Card</span>
+                </div>
+                <span class="legend-card-status-badge">Authentic Collector Card</span>
+              </div>
+              <div class="legend-card-body">
+                <div class="legend-card-visual" id="legendCardVisual">
+                  <img id="legendCardImg" src="../assets/images/logo.png" alt="Legend Card" />
+                  <div class="legend-card-visual-shine"></div>
+                </div>
+                <div class="legend-card-details">
+                  <div class="legend-card-name" id="legendCardName">Legend Card</div>
+                  <div class="legend-card-desc" id="legendCardDesc">
+                    Exclusive collector's item included with this order. Authenticated by MK Galácticos Official Club Store.
+                  </div>
+                  <div class="legend-card-meta">
+                    <span class="legend-card-price-badge" id="legendCardPriceBadge">Included in Order</span>
+                    <span class="order-tag">VIP Gold Edition</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Order Audit Timeline -->
+            <section class="card panel" id="auditLogsSection">
+              <div class="panel__head">
+                <h2><span data-icon="clock"></span> Order Activity & History</h2>
+              </div>
+              <div class="audit-timeline" id="auditTimeline">
+                <div class="table-state" style="padding: 20px 0;">Loading order history…</div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Side Information Column -->
+          <aside class="order-col-side">
+            <!-- Order Status & Quick Change -->
+            <section class="card panel side-card" id="statusCard">
+              <div class="side-card__header">
+                <h3><span data-icon="settings"></span> Order Status</h3>
+              </div>
+              <div class="status-change-widget">
+                <div class="info-row">
+                  <span class="info-label">Current State</span>
+                  <span class="info-value" id="currentStatusText">—</span>
+                </div>
+                <div class="status-change-controls" id="statusControlsWrap">
+                  <select class="input" id="statusSelect"></select>
+                  <button type="button" class="btn btn--gold" id="updateStatusBtn">Update</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Financial Summary -->
+            <section class="card panel side-card">
+              <div class="side-card__header">
+                <h3><span data-icon="dollar"></span> Financial Summary</h3>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Subtotal</span>
+                <span class="info-value" id="subtotalVal">$0.00</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Shipping Cost</span>
+                <span class="info-value" id="shippingVal">$0.00</span>
+              </div>
+              <div class="info-row" id="couponRow" hidden>
+                <span class="info-label">Coupon Discount</span>
+                <span class="info-value" style="color: var(--gold);" id="couponVal">-$0.00</span>
+              </div>
+              <div class="info-row" id="legendCardRow" hidden>
+                <span class="info-label">Legend Card</span>
+                <span class="info-value" id="legendCardVal">+$0.00</span>
+              </div>
+              <div class="info-row" style="border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px;">
+                <span class="info-label" style="font-weight: 700; color: var(--text);">Total Amount</span>
+                <span class="info-value info-value--gold" id="totalVal">$0.00</span>
+              </div>
+            </section>
+
+            <!-- Customer Details -->
+            <section class="card panel side-card">
+              <div class="side-card__header">
+                <h3><span data-icon="person"></span> Customer Info</h3>
+              </div>
+              <div class="customer-profile">
+                <div id="customerAvatarWrap">
+                  <div class="customer-avatar" id="customerAvatar">U</div>
+                </div>
+                <div class="customer-meta">
+                  <div class="customer-name" id="customerName">—</div>
+                  <a class="customer-email" id="customerEmail" href="#">—</a>
+                </div>
+              </div>
+              <div class="info-row" style="margin-top: 6px;">
+                <span class="info-label">Contact Phone</span>
+                <span class="info-value" id="customerPhone">—</span>
+              </div>
+            </section>
+
+            <!-- Shipping & Delivery Address -->
+            <section class="card panel side-card">
+              <div class="side-card__header">
+                <h3><span data-icon="truck"></span> Delivery & Shipping</h3>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Shipping Method</span>
+                <span class="info-value info-value--bold" id="shippingMethodVal">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Recipient</span>
+                <span class="info-value info-value--bold" id="shippingRecipient">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Destination</span>
+                <span class="info-value" id="shippingLocation">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Address</span>
+                <span class="info-value" id="shippingAddress">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Est. Delivery</span>
+                <span class="info-value" id="shippingEstimated">—</span>
+              </div>
+              <div class="info-row" id="deliveredRow" hidden>
+                <span class="info-label">Delivered At</span>
+                <span class="info-value" id="shippingDelivered">—</span>
+              </div>
+              <div id="shippingNotesWrap" hidden>
+                <span class="info-label" style="font-size: 11px;">Delivery Notes:</span>
+                <div class="delivery-notes-callout" id="shippingNotesText"></div>
+              </div>
+            </section>
+
+            <!-- Payment Details -->
+            <section class="card panel side-card">
+              <div class="side-card__header">
+                <h3><span data-icon="receipt"></span> Payment Details</h3>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Payment Method</span>
+                <span class="info-value info-value--bold" id="paymentMethodVal">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Payment Status</span>
+                <span class="info-value" id="paymentStatusVal">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Paid Amount</span>
+                <span class="info-value info-value--bold" id="paymentAmountVal">$0.00</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Payment Date</span>
+                <span class="info-value" id="paymentDateVal">—</span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/orders/order-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* ==========================================================
+   dashboard/css/orders.css — Orders Management & Details Drawer/Modal
+   ========================================================== */
+
+/* ---------- stats (identical to products/collections) ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.stat-grid .kpi__value.is-green { color: var(--green); }
+.stat-grid .kpi__value.is-red { color: var(--red); }
+.stat-grid .kpi__value.is-orange { color: var(--orange); }
+
+/* ---------- Filter Bar Layout ---------- */
+.filters--orders {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) minmax(160px, 1fr) minmax(160px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+}
+
+/* ---------- Table Styling ---------- */
+.orders-table {
+  width: 100%;
+}
+.orders-table th,
+.orders-table td {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.order-th-num { width: 130px; }
+.order-th-customer { width: 24%; }
+.order-th-date { width: 140px; }
+.order-th-items { width: 100px; }
+.order-th-status { width: 120px; }
+.order-th-total {
+  width: 140px;
+  text-align: left;
+}
+.order-th-actions {
+  width: 130px;
+  text-align: left;
+}
+.order-cell-total {
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+.orders-table th:last-child,
+.orders-table td:last-child {
+  text-align: left;
+}
+.orders-table td:last-child .row-actions {
+  justify-content: flex-start;
+}
+
+.order-date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.order-date-day {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 13px;
+}
+.order-date-time {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.order-num-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.order-num-badge {
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s, text-decoration 0.15s;
+}
+.order-num-badge:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+.customer-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.customer-name {
+  display: block;
+  font-weight: 500;
+}
+.customer-email {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.items-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ---------- Drawer / Modal for Order Details ---------- */
+.order-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.order-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.order-drawer {
+  width: min(100vw, 680px);
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+.order-drawer-backdrop.is-open .order-drawer {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.drawer-title-group h2 {
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drawer-title-group p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Section Cards inside Drawer ---------- */
+.drawer-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.drawer-card__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-card__title .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Status control inside details */
+.order-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.status-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-select-wrap select {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Items List */
+.drawer-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.drawer-item__thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+}
+.drawer-item__info {
+  flex: 1;
+  min-width: 0;
+}
+.drawer-item__name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.drawer-item__specs {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.drawer-item__custom-print {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.drawer-item__price {
+  text-align: right;
+}
+.drawer-item__total {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+.drawer-item__qty {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Info Grid (Shipping, Customer, Payment) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  font-size: 13px;
+}
+.info-group label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.info-group span {
+  display: block;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Summary Math Rows */
+.summary-table {
+  width: 100%;
+  font-size: 13px;
+}
+.summary-table td {
+  padding: 4px 0;
+  color: var(--text-muted);
+}
+.summary-table td:last-child {
+  text-align: right;
+  color: var(--text);
+  font-weight: 500;
+}
+.summary-table tr.total-row td {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.discount-text {
+  color: var(--green) !important;
+}
+
+/* Drawer Footer */
+.drawer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .filters--orders {
+    grid-template-columns: 1fr 1fr;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .filters--orders {
+    grid-template-columns: 1fr;
+  }
+  .order-drawer {
+    width: 100vw;
+  }
+}

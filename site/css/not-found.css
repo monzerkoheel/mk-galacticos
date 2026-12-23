@@ -1,0 +1,216 @@
+/* 404 Not Found Page — Matches MK Galácticos Luxury Stadium Reference */
+
+.nf-page {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 76px;
+  --nf-stroke-top: rgba(245, 196, 81, 0.92);
+  --nf-stroke-mid: rgba(245, 196, 81, 0.58);
+  --nf-stroke-bot: rgba(245, 196, 81, 0.18);
+}
+
+[data-theme="light"] .nf-page {
+  --nf-stroke-top: rgba(164, 112, 12, 0.95);
+  --nf-stroke-mid: rgba(164, 112, 12, 0.72);
+  --nf-stroke-bot: rgba(164, 112, 12, 0.28);
+}
+
+.nf-stage {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+/* Stadium lights & turf backdrop fading cleanly into --bg with zero hard box edge */
+.nf-hero-visual {
+  position: relative;
+  height: clamp(270px, 34vw, 370px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  isolation: isolate;
+}
+
+.nf-stadium-bg {
+  position: absolute;
+  inset: -10px 0;
+  z-index: -2;
+  background-image: url("../../assets/images/404-stadium.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.76;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 18%, rgba(0, 0, 0, 0.45) 48%, transparent 74%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 18%, rgba(0, 0, 0, 0.45) 48%, transparent 74%);
+}
+
+[data-theme="light"] .nf-stadium-bg {
+  background-image: url("../../assets/images/404-stadium-light.jpg");
+  opacity: 0.85;
+}
+
+.nf-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 72%, rgba(245, 196, 81, 0.2), transparent 54%);
+  pointer-events: none;
+}
+
+[data-theme="light"] .nf-spotlight {
+  background: radial-gradient(circle at 50% 72%, rgba(212, 160, 36, 0.22), transparent 54%);
+}
+
+/* Giant gold outlined SVG 4 0 4 */
+.nf-digits-svg {
+  width: min(620px, 92vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 28px rgba(245, 196, 81, 0.16));
+}
+
+.nf-ball-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: clamp(118px, 16vw, 152px);
+  height: clamp(118px, 16vw, 152px);
+  z-index: 2;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.88));
+}
+
+[data-theme="light"] .nf-ball-wrap {
+  filter: drop-shadow(0 14px 18px rgba(42, 32, 12, 0.24));
+}
+
+.nf-ball-crest {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  height: 24%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Copy */
+.nf-headline {
+  margin: 4px 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--heading);
+  letter-spacing: -0.015em;
+}
+
+.nf-headline__accent {
+  color: var(--accent);
+}
+
+.nf-desc {
+  margin: 0 auto 24px;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* Subtle divider with centered gold crown */
+.nf-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 440px;
+  margin: 0 auto 26px;
+}
+
+.nf-divider::before,
+.nf-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.nf-divider .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  fill: var(--accent);
+}
+
+/* Action buttons */
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 42px;
+}
+
+.nf-actions .btn {
+  min-width: 185px;
+}
+
+/* Quick links grid */
+.nf-suggest-title {
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.nf-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.nf-quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 14px;
+  border-radius: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nf-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  color: var(--heading);
+}
+
+.nf-quick-card .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .nf-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .nf-actions .btn {
+    width: 100%;
+  }
+}

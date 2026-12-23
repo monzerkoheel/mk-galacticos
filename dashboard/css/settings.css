@@ -1,0 +1,387 @@
+/**
+ * dashboard/css/settings.css
+ * ------------------------------------------------------
+ * Styling for Store Settings: Shipping Methods, Payment Methods,
+ * and General Store Configuration.
+ * ------------------------------------------------------
+ */
+
+.settings-nav-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.settings-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-tab-btn:hover {
+  color: var(--text);
+}
+
+.settings-tab-btn.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Payment Method Cards ---------- */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.payment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.payment-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.payment-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-card__icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.payment-card__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.payment-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.payment-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+}
+
+/* ---------- Store Preferences Overview Cards ---------- */
+.pref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pref-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pref-box__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0;
+}
+
+/* ---------- Language Switcher Tabs ---------- */
+.lang-tab-row {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.lang-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-tab-btn.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Website Settings & Policies Panel ---------- */
+.website-settings-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 14px 20px;
+  position: sticky;
+  top: 70px;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.website-settings-lang {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.website-settings-lang__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.website-settings-top-actions,
+.website-settings-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.website-settings-bottom-actions {
+  justify-content: flex-end;
+  padding: 16px 0;
+  margin-top: 10px;
+}
+
+.pref-box__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.pref-box__hint {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.policy-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.policy-section-card {
+  display: flex;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.policy-section-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.policy-section-card__num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+  opacity: 0.85;
+  min-width: 28px;
+  padding-top: 4px;
+}
+
+.policy-section-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activeLangBadge {
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.btn--danger-hover:hover {
+  border-color: var(--red) !important;
+  color: var(--red) !important;
+}
+
+/* Luxury Reset Defaults Button */
+.btn--reset-defaults {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d1d5db;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-md, 8px);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn--reset-defaults .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.75;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+.btn--reset-defaults:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+  transform: translateY(-1px);
+}
+.btn--reset-defaults:hover .icon {
+  opacity: 1;
+  transform: rotate(-90deg);
+}
+.btn--reset-defaults:active {
+  transform: translateY(0);
+}
+
+/* Quick Section Navigation Bar */
+.website-section-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 19, 24, 0.9);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 142px;
+  z-index: 18;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.website-section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.section-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.section-nav-btn .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.section-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-nav-btn:hover .icon {
+  opacity: 1;
+}
+
+.section-nav-btn.is-active {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.45);
+  color: var(--gold);
+}
+
+.section-nav-btn.is-active .icon {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.pref-box[id^="webSection"] {
+  scroll-margin-top: 210px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.pref-box.is-section-highlighted {
+  border-color: rgba(212, 175, 55, 0.7) !important;
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.25) !important;
+}
+
+

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag — MK Galácticos Official Jersey House</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/cart.css" />
+  <script src="../js/core/boot.js"></script>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="cart-page">
+    <div class="container">
+      <header class="cart-page-header">
+        <span class="cart-page-header__eyebrow" data-i18n="cart.subtitle">YOUR EXCLUSIVE SELECTION</span>
+        <div class="cart-page-header__row">
+          <h1 class="cart-page-header__title" data-i18n="cart.title">SHOPPING BAG</h1>
+          <span class="cart-items-badge" id="cart-items-count-badge" hidden></span>
+        </div>
+      </header>
+
+      <div id="cart-content-container">
+        <!-- Rendered dynamically by cart.js -->
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module">
+    import { initApp } from "../js/core/app.js";
+    import { initCartPage } from "../js/pages/cart.js";
+
+    await initApp({ active: "cart" });
+    await initCartPage();
+  </script>
+</body>
+</html>

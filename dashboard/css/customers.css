@@ -1,0 +1,94 @@
+/**
+ * dashboard/css/customers.css
+ * ------------------------------------------------------
+ * Customer directory and profile drawer styling.
+ * ------------------------------------------------------
+ */
+
+.customer-drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.customer-drawer-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+
+.customer-stat-chip {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 110px;
+}
+
+.customer-stat-chip__label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.customer-stat-chip__val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.customer-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customer-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.customer-order-row:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.view-cust-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  border-color: rgba(212, 175, 55, 0.45);
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view-cust-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.view-cust-btn:hover {
+  background: var(--gold);
+  color: #161205;
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+  transform: translateY(-1px);
+}

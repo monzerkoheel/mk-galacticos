@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/orders.css" />
+</head>
+<body data-page="orders">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Orders</h1>
+          <p>Monitor, track and manage customer orders and deliveries.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <button type="button" class="btn btn--gold" id="refreshBtn">
+            <span data-icon="analytics"></span>Refresh
+          </button>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+
+        <!-- ===== Statistics Overview ===== -->
+        <section class="stat-grid" id="orderStats" aria-label="Order statistics">
+          <article class="card kpi" data-stat="all">
+            <div class="kpi__icon" data-icon="cart"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Orders</span>
+              <strong class="kpi__value" id="kpiTotal">0</strong>
+              <span class="kpi__delta">Lifetime count</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="pending">
+            <div class="kpi__icon" data-icon="clock"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Pending</span>
+              <strong class="kpi__value is-orange" id="kpiPending">0</strong>
+              <span class="kpi__delta">Awaiting fulfillment</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="processing">
+            <div class="kpi__icon" data-icon="shirt"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Processing / Shipped</span>
+              <strong class="kpi__value" id="kpiActive">0</strong>
+              <span class="kpi__delta">In progress</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="delivered">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Delivered</span>
+              <strong class="kpi__value is-green" id="kpiDelivered">0</strong>
+              <span class="kpi__delta">Completed orders</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters--orders" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search order #, customer, email..." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="NotReceived">Not Received</option>
+              <option value="ReFunded">Refunded</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSort">Sort By</label>
+            <select class="input" id="fSort">
+              <option value="newest">Latest First</option>
+              <option value="priceDesc">Price: High to Low</option>
+              <option value="priceAsc">Price: Low to High</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table orders-table">
+              <thead>
+                <tr>
+                  <th class="order-th-num">Order #</th>
+                  <th class="order-th-customer">Customer</th>
+                  <th class="order-th-date">Date</th>
+                  <th class="order-th-items">Items</th>
+                  <th class="order-th-status">Status</th>
+                  <th class="order-th-total">Total</th>
+                  <th class="order-th-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page"></select>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Order Details Drawer ===== -->
+  <div class="order-drawer-backdrop" id="orderDrawerBackdrop" aria-hidden="true">
+    <div class="order-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerOrderTitle">
+      
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 id="drawerOrderTitle">Order Details</h2>
+          <p id="drawerOrderSubtitle">Loading details...</p>
+        </div>
+        <button type="button" class="btn btn--icon" id="closeDrawerBtn" aria-label="Close details">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawerBody">
+        <!-- Rendered dynamically by orders-list.js -->
+      </div>
+
+      <div class="drawer-footer" id="drawerFooter">
+        <button type="button" class="btn" id="drawerCancelOrderBtn">Cancel Order</button>
+        <button type="button" class="btn btn--gold" id="drawerInvoiceBtn">
+          <span data-icon="receipt"></span>Send Invoice
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="../js/orders/orders-list.js"></script>
+</body>
+</html>

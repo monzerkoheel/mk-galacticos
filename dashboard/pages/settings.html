@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/settings.css" />
+</head>
+<body data-page="settings">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Store Settings</h1>
+          <p>Configure shipping options, payment methods, security, and global settings.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="settingsHeaderAction" hidden>
+            <button type="button" class="btn btn--gold" id="actionBtnTab">
+              <span data-icon="plus"></span> <span id="actionBtnText">Add Shipping Method</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== Settings Tabs ===== -->
+        <nav class="settings-nav-tabs" aria-label="Settings categories">
+          <button type="button" class="settings-tab-btn" data-tab="website">
+            <span data-icon="layout"></span> Website Settings
+          </button>
+          <button type="button" class="settings-tab-btn" data-tab="shipping">
+            <span data-icon="truck"></span> Shipping Methods
+          </button>
+          <button type="button" class="settings-tab-btn" data-tab="payment">
+            <span data-icon="dollar"></span> Payment Gateways
+          </button>
+          <button type="button" class="settings-tab-btn" data-tab="security">
+            <span data-icon="lock"></span> Admin & Security
+          </button>
+          <button type="button" class="settings-tab-btn" data-tab="store">
+            <span data-icon="globe"></span> Store & Localization
+          </button>
+        </nav>
+
+        <!-- ===== Tab 1: Shipping Methods ===== -->
+        <section class="settings-panel" id="panelShipping" hidden>
+          <div class="card panel">
+            <div class="panel__head">
+              <h2>Delivery & Shipping Options</h2>
+              <span style="font-size: 0.85rem; color: var(--text-dim);">Available shipping carriers and delivery rates</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Method Name</th>
+                    <th>Cost</th>
+                    <th>Est. Delivery Time</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="shippingTableBody">
+                  <tr><td colspan="5" class="table-state">Loading shipping methods…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Tab 2: Payment Gateways ===== -->
+        <section class="settings-panel" id="panelPayment" hidden>
+          <div class="card panel">
+            <div class="panel__head">
+              <h2>Accepted Payment Methods</h2>
+              <span style="font-size: 0.85rem; color: var(--text-dim);">Online credit cards, wallets, and cash on delivery</span>
+            </div>
+
+            <div id="paymentLoading" class="table-state" style="padding: 30px 0;">Loading payment methods…</div>
+            <div id="paymentEmpty" class="table-state" style="padding: 30px 0;" hidden>No payment methods found.</div>
+            <div class="payment-methods-grid" id="paymentGrid" hidden></div>
+          </div>
+        </section>
+
+        <!-- ===== Tab 3: Admin & Security ===== -->
+        <section class="settings-panel" id="panelSecurity" hidden>
+          <div class="pref-grid">
+            <div class="pref-box">
+              <h3 class="pref-box__title"><span data-icon="user"></span> Admin Profile</h3>
+              <p style="color: var(--text-dim); font-size: 0.85rem; margin: 0;">
+                Update your account display details.
+              </p>
+              <form id="adminProfileForm" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="field">
+                  <label for="profName">Full Name</label>
+                  <input class="input" id="profName" type="text" placeholder="Your name" required />
+                </div>
+                <div class="field">
+                  <label for="profEmail">Email Address</label>
+                  <input class="input" id="profEmail" type="email" disabled style="opacity: 0.7;" />
+                </div>
+                <div class="field">
+                  <label for="profPhone">Phone Number</label>
+                  <input class="input" id="profPhone" type="tel" placeholder="+20 100 000 0000" />
+                </div>
+                <button type="submit" class="btn btn--gold" id="saveProfileBtn" style="align-self: flex-start;">
+                  Save Profile Changes
+                </button>
+              </form>
+            </div>
+
+            <div class="pref-box">
+              <h3 class="pref-box__title"><span data-icon="lock"></span> Change Password</h3>
+              <p style="color: var(--text-dim); font-size: 0.85rem; margin: 0;">
+                Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special character.
+              </p>
+              <form id="changePasswordForm" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="field">
+                  <label for="currentPassword">Current Password <span style="color: var(--red); font-weight: 700;">*</span></label>
+                  <input class="input" id="currentPassword" type="password" placeholder="••••••••" required />
+                </div>
+                <div class="field">
+                  <label for="newPassword">New Password <span style="color: var(--red); font-weight: 700;">*</span></label>
+                  <input class="input" id="newPassword" type="password" placeholder="e.g. StrongPass@2026" required />
+                </div>
+                <div class="field">
+                  <label for="confirmPassword">Confirm New Password <span style="color: var(--red); font-weight: 700;">*</span></label>
+                  <input class="input" id="confirmPassword" type="password" placeholder="Repeat new password" required />
+                </div>
+                <button type="submit" class="btn btn--gold-outline" id="changePasswordBtn" style="align-self: flex-start;">
+                  Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Tab 4: Store & Localization ===== -->
+        <section class="settings-panel" id="panelStore" hidden>
+          <div class="pref-grid">
+            <div class="pref-box">
+              <h3 class="pref-box__title"><span data-icon="dollar"></span> Store Operational Currency</h3>
+              <p style="color: var(--text-dim); font-size: 0.9rem;">
+                The primary base currency configured for pricing, payment gateways, and backend inventory in MK Galácticos:
+              </p>
+              <div class="field">
+                <label>Default Base Currency</label>
+                <input class="input" value="USD — United States Dollar ($)" disabled style="opacity: 0.8; font-weight: 600;" />
+              </div>
+              <div style="font-size: 0.85rem; color: var(--text-dim);">
+                All catalog items, legend cards, and coupons calculate discounts in USD by default.
+              </div>
+            </div>
+
+            <div class="pref-box">
+              <h3 class="pref-box__title"><span data-icon="globe"></span> Supported Languages</h3>
+              <p style="color: var(--text-dim); font-size: 0.9rem;">
+                MK Galácticos supports 3 official languages for products, collections, shipping, and payment methods:
+              </p>
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                <li style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+                  <span><strong>English</strong> (en)</span>
+                  <span class="badge badge--green">Primary / Default</span>
+                </li>
+                <li style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+                  <span><strong>العربية</strong> (ar)</span>
+                  <span class="badge badge--gold">Supported</span>
+                </li>
+                <li style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+                  <span><strong>Español</strong> (es)</span>
+                  <span class="badge badge--gold">Supported</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pref-box">
+              <h3 class="pref-box__title"><span data-icon="receipt"></span> Order & Fulfillment Rules</h3>
+              <div class="info-row">
+                <span class="info-label">Legend Card Attachment</span>
+                <span class="info-value info-value--gold">VIP Gold Tier Included</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Stock Threshold Warning</span>
+                <span class="info-value">Automatic Alert at ≤ 5 items</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Audit Logs Retention</span>
+                <span class="info-value">Full Entity History Enabled</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      
+        <!-- ===== Tab 5: Website Settings (Policies, Social & Contact) ===== -->
+        <section class="settings-panel" id="panelWebsite" hidden>
+          <!-- Top Sticky Bar with Lang Switcher & Actions -->
+          <div class="website-settings-topbar">
+            <div class="website-settings-lang">
+              <span class="website-settings-lang__label">Content Language:</span>
+              <div class="lang-tab-row" id="websiteLangTabs" style="margin-bottom:0; border:none;">
+                <button type="button" class="lang-tab-btn is-active" data-lang="en">🇬🇧 English</button>
+                <button type="button" class="lang-tab-btn" data-lang="ar">🇪🇬 العربية</button>
+                <button type="button" class="lang-tab-btn" data-lang="es">🇪🇸 Español</button>
+              </div>
+            </div>
+            <div class="website-settings-top-actions">
+              <button type="button" class="btn btn--reset-defaults" id="resetWebsiteSettingsBtn" title="Reset all website texts, policies and contact details to original defaults">
+                <span data-icon="rotateCcw"></span> Reset Defaults
+              </button>
+              <button type="button" class="btn btn--gold" id="saveWebsiteSettingsBtn">
+                <span data-icon="check"></span> Save Website Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Section Navigation Bar -->
+          <nav class="website-section-nav" aria-label="Website sections">
+            <button type="button" class="section-nav-btn is-active" data-target="webSectionSocial">
+              <span data-icon="globe"></span> Social Channels
+            </button>
+            <button type="button" class="section-nav-btn" data-target="webSectionContact">
+              <span data-icon="phone"></span> Support & Contact
+            </button>
+            <button type="button" class="section-nav-btn" data-target="webSectionTerms">
+              <span data-icon="note"></span> Terms & Conditions
+            </button>
+            <button type="button" class="section-nav-btn" data-target="webSectionPrivacy">
+              <span data-icon="shield"></span> Privacy Policy
+            </button>
+            <button type="button" class="section-nav-btn" data-target="webSectionRefund">
+              <span data-icon="truck"></span> Returns & Shipping
+            </button>
+          </nav>
+
+          <div class="pref-grid" style="grid-template-columns: 1fr;">
+            <!-- ===== 1. Social Media Channels ===== -->
+            <div class="pref-box" id="webSectionSocial">
+              <div class="pref-box__head">
+                <h3 class="pref-box__title"><span data-icon="globe"></span> Social Media Links</h3>
+                <span class="pref-box__hint">These links are applied directly to the site Footer and Contact Us popup.</span>
+              </div>
+              <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                <div class="field">
+                  <label for="web_social_instagram">Instagram Profile URL</label>
+                  <input class="input" id="web_social_instagram" type="url" placeholder="https://instagram.com/yourbrand" />
+                </div>
+                <div class="field">
+                  <label for="web_social_facebook">Facebook Page URL</label>
+                  <input class="input" id="web_social_facebook" type="url" placeholder="https://facebook.com/yourpage" />
+                </div>
+                <div class="field">
+                  <label for="web_social_tiktok">TikTok Profile URL</label>
+                  <input class="input" id="web_social_tiktok" type="url" placeholder="https://tiktok.com/@youraccount" />
+                </div>
+                <div class="field">
+                  <label for="web_social_telegram">Telegram Channel URL</label>
+                  <input class="input" id="web_social_telegram" type="url" placeholder="https://t.me/yourchannel" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 2. Contact Information & Location ===== -->
+            <div class="pref-box" id="webSectionContact">
+              <div class="pref-box__head">
+                <h3 class="pref-box__title"><span data-icon="phone"></span> Support & Contact Details</h3>
+                <span class="pref-box__hint">Displayed inside the Contact Us modal and customer touchpoints.</span>
+              </div>
+              <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                <div class="field">
+                  <label for="web_contact_phone1">Primary Phone Number</label>
+                  <input class="input" id="web_contact_phone1" type="tel" placeholder="+20 11 5090 0118" />
+                </div>
+                <div class="field">
+                  <label for="web_contact_phone2">Secondary Phone Number</label>
+                  <input class="input" id="web_contact_phone2" type="tel" placeholder="+20 10 2514 1099" />
+                </div>
+                <div class="field">
+                  <label for="web_contact_email">Support Email Address</label>
+                  <input class="input" id="web_contact_email" type="email" placeholder="support@example.com" />
+                </div>
+                <div class="field">
+                  <label for="web_contact_address">Store Location / Address (<span class="activeLangBadge">EN</span>)</label>
+                  <input class="input" id="web_contact_address" type="text" placeholder="e.g. Nasr City, Cairo, Egypt" />
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="web_contact_delivery">Delivery Coverage Note (<span class="activeLangBadge">EN</span>)</label>
+                  <input class="input" id="web_contact_delivery" type="text" placeholder="e.g. Worldwide Delivery / All Governorates" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 3. Terms & Conditions Modal ===== -->
+            <div class="pref-box" id="webSectionTerms">
+              <div class="pref-box__head">
+                <h3 class="pref-box__title"><span data-icon="shield"></span> Terms & Conditions (<span class="activeLangBadge">EN</span>)</h3>
+                <span class="pref-box__hint">Pop-up modal content when clicking 'Terms & Conditions' across the site.</span>
+              </div>
+
+              <div class="form-grid" style="grid-template-columns: 2fr 1fr; gap: 14px;">
+                <div class="field">
+                  <label for="web_terms_title">Modal Title</label>
+                  <input class="input" id="web_terms_title" type="text" />
+                </div>
+                <div class="field">
+                  <label for="web_terms_updated">Last Updated Subtitle</label>
+                  <input class="input" id="web_terms_updated" type="text" />
+                </div>
+              </div>
+
+              <!-- Terms Sections 1 to 5 -->
+              <div class="policy-sections-list">
+                <!-- Section 1 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">01</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_terms_s1_title">Section 1: Title</label>
+                      <input class="input" id="web_terms_s1_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_terms_s1_text">Section 1: Description</label>
+                      <textarea class="input" id="web_terms_s1_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">02</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_terms_s2_title">Section 2: Title (Products & Custom Printing)</label>
+                      <input class="input" id="web_terms_s2_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_terms_s2_text">Section 2: Description</label>
+                      <textarea class="input" id="web_terms_s2_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">03</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_terms_s3_title">Section 3: Title (Orders & Pricing)</label>
+                      <input class="input" id="web_terms_s3_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_terms_s3_text">Section 3: Description</label>
+                      <textarea class="input" id="web_terms_s3_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">04</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_terms_s4_title">Section 4: Title (Shipping & Delivery Terms)</label>
+                      <input class="input" id="web_terms_s4_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_terms_s4_text">Section 4: Description</label>
+                      <textarea class="input" id="web_terms_s4_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">05</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_terms_s5_title">Section 5: Title (Intellectual Property & Brand Assets)</label>
+                      <input class="input" id="web_terms_s5_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_terms_s5_text">Section 5: Description</label>
+                      <textarea class="input" id="web_terms_s5_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 4. Privacy Policy Modal ===== -->
+            <div class="pref-box" id="webSectionPrivacy">
+              <div class="pref-box__head">
+                <h3 class="pref-box__title"><span data-icon="lock"></span> Privacy Policy (<span class="activeLangBadge">EN</span>)</h3>
+                <span class="pref-box__hint">Pop-up modal content when clicking 'Privacy Policy' in footer or checkout.</span>
+              </div>
+
+              <div class="form-grid" style="grid-template-columns: 2fr 1fr; gap: 14px;">
+                <div class="field">
+                  <label for="web_privacy_title">Modal Title</label>
+                  <input class="input" id="web_privacy_title" type="text" />
+                </div>
+                <div class="field">
+                  <label for="web_privacy_updated">Last Updated Subtitle</label>
+                  <input class="input" id="web_privacy_updated" type="text" />
+                </div>
+              </div>
+
+              <!-- Privacy Sections 1 to 5 -->
+              <div class="policy-sections-list">
+                <!-- Section 1 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">01</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_privacy_s1_title">Section 1: Title (Information We Collect)</label>
+                      <input class="input" id="web_privacy_s1_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_privacy_s1_text">Section 1: Description</label>
+                      <textarea class="input" id="web_privacy_s1_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">02</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_privacy_s2_title">Section 2: Title (Payment Security & Encryption)</label>
+                      <input class="input" id="web_privacy_s2_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_privacy_s2_text">Section 2: Description</label>
+                      <textarea class="input" id="web_privacy_s2_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">03</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_privacy_s3_title">Section 3: Title (Order Fulfillment & Delivery)</label>
+                      <input class="input" id="web_privacy_s3_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_privacy_s3_text">Section 3: Description</label>
+                      <textarea class="input" id="web_privacy_s3_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">04</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_privacy_s4_title">Section 4: Title (No Third-Party Data Selling)</label>
+                      <input class="input" id="web_privacy_s4_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_privacy_s4_text">Section 4: Description</label>
+                      <textarea class="input" id="web_privacy_s4_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div class="policy-section-card">
+                  <div class="policy-section-card__num">05</div>
+                  <div class="policy-section-card__body">
+                    <div class="field">
+                      <label for="web_privacy_s5_title">Section 5: Title (Essential Storage & Preferences)</label>
+                      <input class="input" id="web_privacy_s5_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_privacy_s5_text">Section 5: Description</label>
+                      <textarea class="input" id="web_privacy_s5_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 5. Refund & Returns Policy ===== -->
+            <div class="pref-box" id="webSectionRefund">
+              <div class="pref-box__head">
+                <h3 class="pref-box__title"><span data-icon="rotateCcw"></span> Returns & Refund Policy (<span class="activeLangBadge">EN</span>)</h3>
+                <span class="pref-box__hint">Content rendered on the Returns & Shipping page.</span>
+              </div>
+
+              <div class="field">
+                <label for="web_refund_title">Section Header Title</label>
+                <input class="input" id="web_refund_title" type="text" />
+              </div>
+
+              <div class="field">
+                <label for="web_refund_overview">General Returns Overview</label>
+                <textarea class="input" id="web_refund_overview" rows="3"></textarea>
+              </div>
+
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="policy-section-card" style="margin: 0;">
+                  <div class="policy-section-card__body" style="width: 100%;">
+                    <div class="field">
+                      <label for="web_refund_refusal_title">Courier Refusal at Door: Title</label>
+                      <input class="input" id="web_refund_refusal_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_refund_refusal_text">Courier Refusal: Text</label>
+                      <textarea class="input" id="web_refund_refusal_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="policy-section-card" style="margin: 0;">
+                  <div class="policy-section-card__body" style="width: 100%;">
+                    <div class="field">
+                      <label for="web_refund_guarantee_title">Store Error Guarantee: Title</label>
+                      <input class="input" id="web_refund_guarantee_title" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="web_refund_guarantee_text">Store Error Guarantee: Text</label>
+                      <textarea class="input" id="web_refund_guarantee_text" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="policy-section-card" style="margin: 0;">
+                <div class="policy-section-card__body" style="width: 100%;">
+                  <div class="field">
+                    <label for="web_refund_custom_title">Custom Printed Kits Rule: Title</label>
+                    <input class="input" id="web_refund_custom_title" type="text" />
+                  </div>
+                  <div class="field">
+                    <label for="web_refund_custom_text">Custom Printed Kits: Text</label>
+                    <textarea class="input" id="web_refund_custom_text" rows="3"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Add/Edit Shipping Modal ===== -->
+  <dialog class="modal" id="shippingModal">
+    <form class="modal__dialog modal__dialog--md" id="shippingForm" method="dialog">
+      <div class="modal__head">
+        <h2 id="shippingModalTitle">Add Shipping Method</h2>
+        <button type="button" class="icon-btn modal__close" id="closeShippingModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="shippingMethodId" />
+
+        <!-- Language Switcher for Shipping Method Name -->
+        <div>
+          <label style="margin-bottom: 6px; display: block; font-weight: 600;">Method Name (Translations) <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <div class="lang-tab-row" id="shippingLangTabs">
+            <button type="button" class="lang-tab-btn is-active" data-lang="en">English (Primary)</button>
+            <button type="button" class="lang-tab-btn" data-lang="ar">العربية (Arabic)</button>
+            <button type="button" class="lang-tab-btn" data-lang="es">Español (Spanish)</button>
+          </div>
+
+          <!-- English -->
+          <div class="shipping-lang-pane" id="ship_pane_en">
+            <div class="field">
+              <label for="shippingNameEn">Method Name (English) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="shippingNameEn" type="text" placeholder="e.g. Express Courier, DHL Worldwide" required />
+            </div>
+          </div>
+
+          <!-- Arabic -->
+          <div class="shipping-lang-pane" id="ship_pane_ar" hidden>
+            <div class="field">
+              <label for="shippingNameAr">اسم طريقة الشحن (العربية) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="shippingNameAr" type="text" placeholder="مثال: شحن سريع، دي إتش إل" />
+            </div>
+          </div>
+
+          <!-- Spanish -->
+          <div class="shipping-lang-pane" id="ship_pane_es" hidden>
+            <div class="field">
+              <label for="shippingNameEs">Nombre del Método (Español) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="shippingNameEs" type="text" placeholder="e.g. Envío Exprés DHL" />
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="shippingPrice">Shipping Cost ($) <span style="color: var(--red); font-weight: 700;">*</span></label>
+            <input class="input" id="shippingPrice" type="number" step="0.01" min="0" placeholder="50.00" required />
+          </div>
+
+          <div class="field">
+            <label for="shippingDays">Estimated Delivery (Days) <span style="color: var(--red); font-weight: 700;">*</span></label>
+            <input class="input" id="shippingDays" type="number" min="1" max="60" placeholder="3" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="shippingStatus">Status</label>
+          <select class="input" id="shippingStatus">
+            <option value="0">Active</option>
+            <option value="1">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelShippingBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="saveShippingBtn">Save Method</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Add/Edit Payment Modal ===== -->
+  <dialog class="modal" id="paymentModal">
+    <form class="modal__dialog modal__dialog--md" id="paymentForm" method="dialog">
+      <div class="modal__head">
+        <h2 id="paymentModalTitle">Add Payment Gateway</h2>
+        <button type="button" class="icon-btn modal__close" id="closePaymentModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="paymentMethodId" />
+
+        <!-- Language Switcher for Payment Gateway Name -->
+        <div>
+          <label style="margin-bottom: 6px; display: block; font-weight: 600;">Gateway Name (Translations) <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <div class="lang-tab-row" id="paymentLangTabs">
+            <button type="button" class="lang-tab-btn is-active" data-lang="en">English (Primary)</button>
+            <button type="button" class="lang-tab-btn" data-lang="ar">العربية (Arabic)</button>
+            <button type="button" class="lang-tab-btn" data-lang="es">Español (Spanish)</button>
+          </div>
+
+          <!-- English -->
+          <div class="payment-lang-pane" id="pay_pane_en">
+            <div class="field">
+              <label for="paymentNameEn">Gateway Name (English) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="paymentNameEn" type="text" placeholder="e.g. Visa / MasterCard, Paymob, Cash On Delivery" required />
+            </div>
+          </div>
+
+          <!-- Arabic -->
+          <div class="payment-lang-pane" id="pay_pane_ar" hidden>
+            <div class="field">
+              <label for="paymentNameAr">اسم وسيلة الدفع (العربية) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="paymentNameAr" type="text" placeholder="مثال: بطاقات فيزا وماستركارد، الدفع عند الاستلام" />
+            </div>
+          </div>
+
+          <!-- Spanish -->
+          <div class="payment-lang-pane" id="pay_pane_es" hidden>
+            <div class="field">
+              <label for="paymentNameEs">Nombre de la Pasarela (Español) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="paymentNameEs" type="text" placeholder="e.g. Visa / MasterCard, Contra Reembolso" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paymentStatus">Gateway Status</label>
+          <select class="input" id="paymentStatus">
+            <option value="0">Available (Active)</option>
+            <option value="1">Coming Soon</option>
+            <option value="2">Inactive</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Icon / Logo Image <span id="paymentImgReq" style="color: var(--red); font-weight: 700;">*</span></label>
+          <div class="image-dropzone" id="paymentDropzone" style="min-height: 120px;">
+            <div id="paymentDropPrompt">
+              <span data-icon="upload" style="font-size: 1.5rem; color: var(--gold);"></span>
+              <p class="image-dropzone-prompt">Upload icon / logo</p>
+            </div>
+            <img id="paymentPreview" alt="Icon Preview" style="max-height: 80px;" hidden />
+          </div>
+          <input type="file" id="paymentFileInput" accept="image/*" style="display: none;" />
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelPaymentBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="savePaymentBtn">Save Gateway</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Audit Logs Modal ===== -->
+  <dialog class="modal" id="settingsAuditModal">
+    <div class="modal__dialog modal__dialog--md">
+      <div class="modal__head">
+        <h2><span data-icon="clock"></span> Activity History</h2>
+        <button type="button" class="icon-btn modal__close" id="closeSettingsAuditModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal__body" id="settingsAuditModalBody" style="max-height: 450px; overflow-y: auto;">
+        <div class="table-state">Loading history…</div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="closeSettingsAuditBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/settings/settings-page.js"></script>
+</body>
+</html>
+

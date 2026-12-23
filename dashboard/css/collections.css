@@ -1,0 +1,228 @@
+/* ==========================================================
+   dashboard/css/collections.css — Collections list + Add/Edit page
+   (product-edit.css is loaded too, for the shared editor layout)
+   ========================================================== */
+
+/* ---------- cover images: cut-out player photos need a backdrop ---------- */
+.thumb--cutout {
+  background: radial-gradient(circle at 50% 28%, #54451d 0%, #2a2210 52%, #131210 100%);
+}
+.thumb--cutout img {
+  object-fit: contain;
+}
+.thumb--cutout .thumb__fallback {
+  background: transparent;
+  color: var(--gold);
+}
+.thumb--cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.cover-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 28%, #54451d 0%, #2a2210 52%, #131210 100%);
+}
+.cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cover-preview__empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px;
+}
+.cover-preview__empty .icon {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- stats (same look as the products page) ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.stat-grid .kpi__value.is-green { color: var(--green); }
+.stat-grid .kpi__value.is-red { color: var(--red); }
+.stat-grid .kpi__value.is-orange { color: var(--orange); }
+
+.filters--collections {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) minmax(140px, 0.7fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 14px;
+}
+
+/* ---------- table ---------- */
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.order-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.order-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.order-arrows button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.order-arrows button:hover:not(:disabled) {
+  color: var(--gold);
+}
+.order-arrows button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.order-arrows .icon {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.col-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+.col-name strong {
+  display: block;
+  font-weight: 500;
+}
+.col-name small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- table column widths & spacing ---------- */
+.collections-table {
+  width: 100%;
+}
+.collections-table th,
+.collections-table td {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.col-th-order {
+  width: 80px;
+}
+.col-th-name {
+  width: 40%; /* brings Products closer instead of stretching into void */
+}
+.col-th-products {
+  width: 22%;
+  text-align: left;
+}
+.col-th-status {
+  width: 18%;
+}
+.col-th-actions {
+  width: auto;
+  text-align: right;
+}
+.collections-table th:last-child,
+.collections-table td:last-child {
+  text-align: right;
+}
+.collections-table td:last-child .row-actions {
+  justify-content: flex-end;
+}
+
+.col-cell-products {
+  text-align: left;
+}
+
+.products-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.products-badge__count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+.products-badge__label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.products-badge:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.products-badge:hover .products-badge__label {
+  color: var(--text);
+}
+.products-badge--empty {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.products-badge--empty .products-badge__count {
+  color: var(--text-dim);
+}
+.products-badge--empty:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+@media (max-width: 1100px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters--collections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

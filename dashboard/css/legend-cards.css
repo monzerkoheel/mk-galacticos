@@ -1,0 +1,213 @@
+/**
+ * dashboard/css/legend-cards.css
+ * ------------------------------------------------------
+ * VIP Collector's Legend Card Grid styling.
+ * ------------------------------------------------------
+ */
+
+.legend-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Grid Layout ---------- */
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- Collector Card ---------- */
+.legend-card-item {
+  position: relative;
+  background: linear-gradient(145deg, #16181d 0%, #0d0e12 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: var(--radius-lg, 14px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.legend-card-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold, #d4af37), transparent);
+  opacity: 0.6;
+}
+
+.legend-card-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 175, 55, 0.15);
+}
+
+.legend-card-item.is-inactive {
+  opacity: 0.75;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.legend-card-item.is-inactive::before {
+  display: none;
+}
+
+/* ---------- Card Header Badge ---------- */
+.legend-card-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.legend-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold, #d4af37);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* ---------- Card Image Frame ---------- */
+.legend-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(circle at center, #232733 0%, #101116 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legend-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.legend-card-item:hover .legend-card-img {
+  transform: scale(1.05);
+}
+
+.legend-card-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.legend-card-media__price {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold, #d4af37);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Card Details ---------- */
+.legend-card-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legend-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.legend-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim, #8f95a3);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ---------- Card Action Row ---------- */
+.legend-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin-top: auto;
+}
+
+.legend-card-actions__left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-card-actions__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Image Upload Preview in Modal ---------- */
+.image-dropzone {
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-md, 8px);
+  padding: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 160px;
+}
+
+.image-dropzone:hover {
+  border-color: var(--gold, #d4af37);
+  background: rgba(212, 175, 55, 0.04);
+}
+
+.image-dropzone img {
+  max-height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.image-dropzone-prompt {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}

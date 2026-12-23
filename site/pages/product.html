@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — MK Galácticos Official Jersey House</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css?v=2" />
+  <link rel="stylesheet" href="../css/products.css?v=2" />
+  <script src="../js/core/boot.js"></script>
+</head>
+<body>
+
+  <!-- Site Header Mount Point -->
+  <div id="siteHeader"></div>
+
+  <main class="product-detail-page">
+    <div class="container">
+
+      <!-- Main Product Details Layout (ref_12.jpg) -->
+      <div class="product-detail-layout">
+
+        <!-- Gallery Column -->
+        <div class="gallery-column">
+          <div class="product-gallery">
+            <!-- Thumbnails Strip -->
+            <div class="thumbs-list" id="thumbnailsContainer">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Main Big View -->
+            <div class="main-image-wrap">
+              <img id="mainProductImage" src="" alt="Jersey Preview" />
+            </div>
+          </div>
+
+          <!-- Share Row -->
+          <div class="share-row">
+            <span data-i18n="product.share">Share:</span>
+            <a href="#" class="share-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+            </a>
+            <a href="#" class="share-btn" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="share-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0012.04 0C5.46 0 .11 5.35.11 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 005.75 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.46-8.42zM12.05 21.8a9.88 9.88 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.23-.38a9.88 9.88 0 01-1.52-5.23c0-5.46 4.45-9.91 9.91-9.91 2.65 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.88-9.92 9.88z"/></svg>
+            </a>
+          </div>
+
+          <!-- Description Box -->
+          <div class="product-desc-box">
+            <h3 data-i18n="product.description">Description</h3>
+            <p id="productDesc"></p>
+          </div>
+        </div>
+
+        <!-- Info / Buying Options Column -->
+        <div class="product-info-panel">
+          
+          <div class="product-header-row">
+            <div>
+              <h1 class="product-main-title" id="productTitle"></h1>
+            </div>
+            <button type="button" class="product-fav-action" id="favProductBtn" aria-label="Add to Wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>
+            </button>
+          </div>
+
+          <!-- Product Rating Summary -->
+          <div class="product-rating-row" id="productRatingRow">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Price -->
+          <div class="product-price-val" id="productPrice"></div>
+
+          <!-- Available Prints Selector -->
+          <div class="option-block" id="printsOptionBlock">
+            <div class="option-block__head">
+              <span class="option-block__label" data-i18n="product.prints">Available Prints</span>
+            </div>
+            <div class="pills-row" id="printsContainer">
+              <!-- Rendered by JS -->
+            </div>
+            <!-- Custom Print Inputs (shown only when Custom Print is chosen) -->
+            <div class="custom-print-inputs" id="customPrintFields" style="display: none; margin-top: 14px; gap: 10px;">
+              <input type="text" id="customPrintName" class="input input--sm" placeholder="Player Name (e.g. RONALDO)" maxlength="15" style="flex: 2; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff;" />
+              <input type="number" id="customPrintNumber" class="input input--sm" placeholder="Number (e.g. 7)" min="0" max="99" style="flex: 1; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff;" />
+            </div>
+          </div>
+
+          <!-- Type (Gender) Selector -->
+          <div class="option-block" id="genderOptionBlock">
+            <div class="option-block__head">
+              <span class="option-block__label" data-i18n="product.typeGender">Type (Gender)</span>
+            </div>
+            <div class="pills-row" id="genderContainer">
+              <!-- Rendered by JS based on availableFor -->
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="option-block">
+            <div class="option-block__head">
+              <span class="option-block__label" data-i18n="product.size">Size</span>
+              <button type="button" class="size-guide-link" id="sizeGuideBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                <span data-i18n="product.sizeGuide">Size Guide</span>
+              </button>
+            </div>
+            <div class="pills-row" id="sizeContainer">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Quantity & Add to Cart -->
+          <div class="purchase-row">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+              <input type="text" class="qty-input" id="qtyInput" value="1" readonly />
+              <button type="button" class="qty-btn" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" class="add-cart-btn" id="addToCartBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6"/></svg>
+              <span id="addToCartBtnText" data-i18n="product.addToCart">ADD TO CART</span>
+            </button>
+          </div>
+
+          <!-- Trust Badges Bar (ref_12.jpg) -->
+          <div class="trust-badges-bar">
+            <div class="trust-badge-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <strong data-i18n="product.badge1Title">100% Authentic</strong>
+              <span data-i18n="product.badge1Sub">Official Products</span>
+            </div>
+            <div class="trust-badge-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <strong data-i18n="product.badge2Title">Premium Quality</strong>
+              <span data-i18n="product.badge2Sub">Best Materials</span>
+            </div>
+            <div class="trust-badge-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              <strong data-i18n="product.badge3Title">Easy Returns</strong>
+              <span data-i18n="product.badge3Sub">14 Days Return</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Suggested Products Carousel / Grid (You May Also Like) -->
+      <section class="suggested-section">
+        <div class="suggested-section__head">
+          <h2 class="suggested-section__title" data-i18n="product.youMayAlsoLike">You May Also Like</h2>
+        </div>
+        <div class="suggested-grid" id="suggestedProductsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Size Guide Modal Popup -->
+  <div class="size-guide-backdrop" id="sizeGuideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sizeGuideModalTitle">
+    <div class="size-guide-modal">
+      <div class="size-guide-modal__head">
+        <div class="size-guide-modal__title-wrap">
+          <h3 class="size-guide-modal__title" id="sizeGuideModalTitle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span data-i18n="product.sizeGuide">Size Guide</span>
+          </h3>
+          <div class="size-guide-modal__tabs" id="sizeGuideModalTabs">
+            <button type="button" class="size-guide-tab is-active" data-guide-gender="Men" id="sizeGuideTabMen" data-i18n="product.men">Men</button>
+            <button type="button" class="size-guide-tab" data-guide-gender="Women" id="sizeGuideTabWomen" data-i18n="product.women">Women</button>
+          </div>
+        </div>
+        <button type="button" class="size-guide-modal__close" id="closeSizeGuideBtn" aria-label="Close size guide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="size-guide-modal__body">
+        <img id="sizeGuideModalImg" src="../../assets/images/size-guide-men.jpg" alt="Size Guide Chart" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer Mount Point -->
+  <div id="siteFooter"></div>
+
+  <!-- Main Initialization Script -->
+  <script type="module">
+    import { initApp } from "../js/core/app.js";
+    import { initPage } from "../js/pages/product.js";
+
+    try {
+      await initApp({ active: "products" });
+      await initPage();
+    } catch (err) {
+      console.error("Initialization error in product.html:", err);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Tracking & Details — MK Galácticos Official Jersey House</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/orders.css" />
+  <script src="../js/core/boot.js"></script>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="orders-page">
+    <div class="container">
+      <div id="order-main-container"></div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module">
+    import { initApp } from "../js/core/app.js";
+    import { initOrdersPage } from "../js/pages/orders.js";
+
+    await initApp({ active: "account" });
+    await initOrdersPage();
+  </script>
+</body>
+</html>

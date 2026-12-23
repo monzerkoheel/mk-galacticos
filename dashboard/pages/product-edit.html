@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/product-edit.css" />
+</head>
+<body data-page="products">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <a class="back-link" href="products.html"><span data-icon="arrowLeft"></span>Back to Products</a>
+          <h1 id="editorTitle">Product</h1>
+          <p id="editorSubtitle">&nbsp;</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div class="editor-actions" id="editorActions"></div>
+        </div>
+      </header>
+
+      <div class="notice" id="editorNotice" hidden></div>
+
+      <main class="page is-loading" id="page">
+        <div class="tabs editor__tabs" id="tabs" role="tablist"></div>
+        <div class="editor">
+          <div class="editor__main" id="tabPanel"></div>
+          <aside class="editor__side" id="sidePanel"></aside>
+        </div>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/products/product-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+/* ── Shared Loyalty Activity & Coupons Exchange Pages ───────────── */
+.rw-page {
+  padding: clamp(24px, 4vw, 44px) 0 48px;
+  min-height: 75vh;
+}
+
+.rw-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rw-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.rw-back-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rw-back-link svg {
+  width: 15px;
+  height: 15px;
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .rw-back-link svg {
+  transform: none;
+}
+
+.rw-header {
+  margin-bottom: 22px;
+}
+
+.rw-header__eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.rw-header__title {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--heading);
+}
+
+/* ── Top Loyalty Level Hero Banner ── */
+.rw-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  background:
+    radial-gradient(ellipse 60% 80% at 15% 0%, rgba(245, 196, 81, 0.1), transparent 68%),
+    var(--bg-elev);
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.rw-ring-wrap {
+  position: relative;
+  width: 114px;
+  height: 114px;
+  flex-shrink: 0;
+}
+
+.rw-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.rw-ring-track {
+  fill: none;
+  stroke: var(--surface-2, rgba(255, 255, 255, 0.08));
+  stroke-width: 7;
+}
+
+.rw-ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.rw-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.rw-ring-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--heading);
+  line-height: 1.1;
+}
+
+.rw-ring-lbl {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.rw-hero-tier__kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.rw-hero-tier__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+
+.rw-hero-tier__title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.rw-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.rw-progress-bar {
+  flex: 1;
+  max-width: 420px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.rw-progress-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d99b1e, var(--accent));
+}
+
+.rw-progress-ratio {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rw-hero-hint {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rw-hero-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.rw-stat-pill {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+  min-width: 124px;
+}
+
+.rw-stat-pill__val {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.rw-stat-pill__lbl {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .rw-hero {
+    grid-template-columns: auto 1fr;
+  }
+  .rw-hero-stats {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .rw-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .rw-hero-tier__title {
+    justify-content: center;
+  }
+  .rw-hero-stats {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Loyalty 2-Column Main Grid ── */
+.rw-loyalty-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .rw-loyalty-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rw-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+
+.rw-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rw-card__title {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.rw-card__count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ── Filter Bar ── */
+.rw-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.rw-filter-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rw-filter-pill:hover {
+  border-color: rgba(245, 196, 81, 0.45);
+  color: var(--heading);
+}
+
+.rw-filter-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rw-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+/* ── Transaction Rows ── */
+.rw-tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rw-tx-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.rw-tx-badge {
+  min-width: 72px;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.rw-tx-badge--earn {
+  background: rgba(34, 197, 94, 0.14);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.rw-tx-badge--redeem {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.rw-tx-desc {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.rw-tx-type-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.rw-tx-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .rw-tx-row {
+    grid-template-columns: auto 1fr;
+  }
+  .rw-tx-date {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Side Redeem Coupons Card ── */
+.rw-redeem-aside {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245, 196, 81, 0.12), transparent 70%),
+    var(--bg-elev);
+  border: 1px solid rgba(245, 196, 81, 0.34);
+  border-radius: 20px;
+  padding: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.rw-redeem-aside__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.rw-redeem-aside__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rw-redeem-aside__title {
+  margin: 0 0 8px;
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.rw-redeem-aside__desc {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.rw-redeem-balance-box {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.rw-redeem-balance-box span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.rw-redeem-balance-box strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.rw-redeem-aside__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.rw-redeem-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.rw-redeem-mini__name {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.rw-redeem-mini__pts {
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.rw-redeem-aside__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rw-redeem-aside__actions .btn {
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Coupons Page Tabs & Cards ── */
+.rw-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.rw-tab-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rw-tab-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rw-coupons-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rw-coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.rw-coupon-catalog-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--bg-elev);
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rw-coupon-catalog-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.rw-coupon-catalog-card--used {
+  opacity: 0.65;
+  border-color: var(--line);
+}
+
+.rw-coupon-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rw-coupon-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.rw-coupon-pts-pill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.rw-coupon-name {
+  margin: 0 0 6px;
+  font-family: "Cinzel", serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.rw-coupon-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rw-coupon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.rw-coupon-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.rw-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.rw-state-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(36px, 6vw, 60px) 24px;
+  text-align: center;
+  max-width: 560px;
+  margin: 32px auto;
+}
+
+.rw-state-box__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.rw-state-box__title {
+  margin: 0 0 10px;
+  font-family: "Cinzel", serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.rw-state-box__desc {
+  margin: 0 auto 22px;
+  max-width: 420px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.rw-state-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rw-skeleton {
+  height: 150px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--bg-elev) 25%, var(--surface) 50%, var(--bg-elev) 75%);
+  background-size: 200% 100%;
+  animation: rwShimmer 1.4s infinite linear;
+  margin-bottom: 20px;
+}
+
+@keyframes rwShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

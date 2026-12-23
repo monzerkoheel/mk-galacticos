@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan Requests Hub — MK Galácticos Official Jersey House</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/fan-requests.css" />
+  <script src="../js/core/boot.js"></script>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="fan-requests-page">
+    <div class="container">
+      <!-- Hero Banner -->
+      <section class="fr-hero">
+        <div class="fr-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="330" cy="130" r="115" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" opacity="0.22" />
+            <circle cx="330" cy="130" r="78" stroke="currentColor" stroke-width="1" opacity="0.16" />
+            <path d="M250 260L390 0" stroke="currentColor" stroke-width="1" opacity="0.14" />
+            <path d="M290 260L420 24" stroke="currentColor" stroke-width="1.5" opacity="0.2" />
+          </svg>
+        </div>
+
+        <div class="fr-hero__content">
+          <div class="fr-hero__info">
+            <span class="fr-hero__subtitle" data-i18n="fanRequests.subtitle">VOICE OF THE MADRIDISTAS</span>
+            <h1 class="fr-hero__title" data-i18n="fanRequests.title">COMMUNITY FAN REQUESTS</h1>
+            <p class="fr-hero__desc" data-i18n="fanRequests.desc">
+              Suggest legendary retro editions, classic player printings, or customized matchday grails. Vote on community submissions — once an approved kit hits 100 votes, it enters Coming Soon!
+            </p>
+          </div>
+          <div class="fr-hero__actions">
+            <button type="button" class="btn fr-hero__submit-btn" id="open-fr-modal-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span data-i18n="fanRequests.submitBtn">SUBMIT A REQUEST</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="fr-stats-grid" aria-label="Fan Requests Statistics">
+        <div class="fr-stat-card">
+          <div class="fr-stat-icon fr-stat-icon--gold">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="fr-stat-info">
+            <span class="fr-stat-num" id="fr-stat-total">0</span>
+            <span class="fr-stat-label" data-i18n="fanRequests.statTotal">Total Requests</span>
+          </div>
+        </div>
+
+        <div class="fr-stat-card">
+          <div class="fr-stat-icon fr-stat-icon--blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div class="fr-stat-info">
+            <span class="fr-stat-num" id="fr-stat-approved">0</span>
+            <span class="fr-stat-label" data-i18n="fanRequests.statApproved">Open for Voting</span>
+          </div>
+        </div>
+
+        <div class="fr-stat-card">
+          <div class="fr-stat-icon fr-stat-icon--purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="fr-stat-info">
+            <span class="fr-stat-num" id="fr-stat-coming">0</span>
+            <span class="fr-stat-label" data-i18n="fanRequests.statComing">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="fr-stat-card">
+          <div class="fr-stat-icon fr-stat-icon--green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="fr-stat-info">
+            <span class="fr-stat-num" id="fr-stat-available">0</span>
+            <span class="fr-stat-label" data-i18n="fanRequests.statAvailable">Available On Site</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls & Filter Bar -->
+      <section class="fr-controls-bar">
+        <div class="fr-scope-tabs" role="tablist" aria-label="Request scope">
+          <button type="button" class="fr-scope-tab active" id="fr-scope-community" data-scope="community" data-i18n="fanRequests.scopeCommunity">Community Hub</button>
+          <button type="button" class="fr-scope-tab" id="fr-scope-mine" data-scope="mine" data-i18n="fanRequests.scopeMine">My Requests</button>
+        </div>
+
+        <div class="fr-search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="fr-search-input" class="fr-search-input" placeholder="Search fan requests..." data-i18n-placeholder="fanRequests.searchPlaceholder" />
+        </div>
+
+        <div class="fr-status-pills" id="fr-status-pills">
+          <button type="button" class="fr-status-pill active" data-filter="all" data-i18n="fanRequests.filterAll">All Requests</button>
+          <button type="button" class="fr-status-pill" data-filter="Approved" data-i18n="fanRequests.filterApproved">Voting Open</button>
+          <button type="button" class="fr-status-pill" data-filter="ComingSoon" data-i18n="fanRequests.filterComingSoon">Coming Soon</button>
+          <button type="button" class="fr-status-pill" data-filter="AvailableOnSite" data-i18n="fanRequests.filterAvailable">Available On Site</button>
+        </div>
+
+        <div class="fr-sort-wrapper">
+          <select id="fr-sort-select" class="fr-sort-select" aria-label="Sort fan requests">
+            <option value="MostLikes" data-i18n="fanRequests.sortVotes">Most Voted</option>
+            <option value="Newest" data-i18n="fanRequests.sortNewest">Newest First</option>
+            <option value="LeastLikes" data-i18n="fanRequests.sortLeast">Least Voted</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Requests Grid -->
+      <section class="fr-requests-grid" id="fr-requests-grid">
+        <!-- Rendered by JS -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Submit Request Modal -->
+  <div class="fr-modal-backdrop" id="fr-modal-backdrop" aria-hidden="true">
+    <div class="fr-modal" role="dialog" aria-modal="true" aria-labelledby="fr-modal-title">
+      <button type="button" class="fr-modal__close" id="close-fr-modal-btn" aria-label="Close">&times;</button>
+      <span class="fr-modal__eyebrow" data-i18n="fanRequests.modalSub">COMMUNITY SUGGESTION</span>
+      <h2 id="fr-modal-title" class="fr-modal__title" data-i18n="fanRequests.modalTitle">Submit a Fan Request</h2>
+      <p class="fr-modal__desc" data-i18n="fanRequests.modalDesc">
+        Have a rare vintage kit, iconic commemorative edition, or player kit you'd love us to produce? Tell our design team!
+      </p>
+
+      <form id="fr-submit-form" novalidate>
+        <div class="fr-form-group">
+          <label for="fr-kit-name" class="fr-form-label" data-i18n="fanRequests.kitNameLabel">Kit Name / Edition *</label>
+          <input
+            type="text"
+            id="fr-kit-name"
+            class="fr-form-input"
+            maxlength="100"
+            placeholder="e.g. Real Madrid 2002 Zidane Volley Final"
+            data-i18n-placeholder="fanRequests.kitNamePlaceholder"
+            required
+          />
+        </div>
+
+        <div class="fr-form-group">
+          <label for="fr-kit-desc" class="fr-form-label" data-i18n="fanRequests.kitDescLabel">Description &amp; Details *</label>
+          <textarea
+            id="fr-kit-desc"
+            class="fr-form-input fr-form-textarea"
+            maxlength="1000"
+            placeholder="Include season, sponsor, special patches, or match details..."
+            data-i18n-placeholder="fanRequests.kitDescPlaceholder"
+            required
+          ></textarea>
+        </div>
+
+        <div class="fr-form-group">
+          <label class="fr-form-label" data-i18n="fanRequests.kitImageLabel">Reference Photo *</label>
+          <div class="fr-upload-box" id="fr-upload-box" tabindex="0" role="button">
+            <input type="file" id="fr-file-input" accept="image/*" hidden />
+            <div id="fr-upload-hint" class="fr-upload-hint">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="fr-upload-hint__title" data-i18n="fanRequests.uploadPrompt">Click or drag image here</p>
+              <span class="fr-upload-hint__sub" data-i18n="fanRequests.uploadLimit">PNG, JPG, WEBP up to 5MB</span>
+            </div>
+            <div id="fr-preview-wrap" class="fr-preview-wrap" hidden>
+              <img id="fr-image-preview" src="" alt="Preview" class="fr-preview-img" />
+              <span class="fr-preview-change" data-i18n="fanRequests.changeImage">Change Image</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn fr-submit-full" id="fr-submit-btn" data-i18n="fanRequests.submitFormBtn">
+          SUBMIT FOR REVIEW
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Request Details Modal -->
+  <div class="fr-modal-backdrop" id="fr-detail-backdrop" aria-hidden="true">
+    <div class="fr-modal fr-modal--detail" role="dialog" aria-modal="true" aria-labelledby="fr-detail-title">
+      <button type="button" class="fr-modal__close" id="close-fr-detail-btn" aria-label="Close">&times;</button>
+      <div id="fr-detail-body"></div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script type="module">
+    import { initApp } from "../js/core/app.js";
+    import { initFanRequestsPage } from "../js/pages/fan-requests.js";
+
+    await initApp({ active: "fan-requests" });
+    await initFanRequestsPage();
+  </script>
+</body>
+</html>

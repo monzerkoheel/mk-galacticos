@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan Requests — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/fan-requests.css" />
+</head>
+<body data-page="fan-requests">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Fan Requests & Community Kits</h1>
+          <p>Review customer product submissions, vote counts, and manage manufacturing lifecycle.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== KPIs ===== -->
+        <section class="stat-grid" aria-label="Fan request stats">
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="heart"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Submissions</span>
+              <strong class="kpi__value" id="statTotalRequests">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="clock"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Pending Review</span>
+              <strong class="kpi__value is-blue" id="statPendingRequests">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Approved / In Production</span>
+              <strong class="kpi__value is-green" id="statApprovedRequests">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="shirt"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Available On Site</span>
+              <strong class="kpi__value" style="color: var(--gold);" id="statAvailableRequests">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search kit idea, fan name..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus">
+              <option value="">All Statuses</option>
+              <option value="1">Pending</option>
+              <option value="2">Approved</option>
+              <option value="3">Coming Soon</option>
+              <option value="4">Available On Site</option>
+              <option value="5">Rejected</option>
+              <option value="0">Processing</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fSort">Sort By</label>
+            <select class="input" id="fSort">
+              <option value="0">Newest First</option>
+              <option value="1">Most Liked</option>
+              <option value="2">Oldest First</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Requests Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Preview</th>
+                  <th>Concept / Idea Name</th>
+                  <th>Submitted By</th>
+                  <th>Fan Votes</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fanTableBody">
+                <tr><td colspan="6" class="table-state">Loading fan requests…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ===== Pager ===== -->
+          <div class="pager" id="pagerWrap">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page">
+              <option value="8">8 per page</option>
+              <option value="16">16 per page</option>
+              <option value="24">24 per page</option>
+              <option value="48">48 per page</option>
+            </select>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Fan Request Details Modal ===== -->
+  <dialog class="modal" id="fanDetailsModal">
+    <div class="modal__dialog modal__dialog--md">
+      <div class="modal__head">
+        <h2>Concept Details & Review</h2>
+        <button type="button" class="icon-btn modal__close" id="closeFanDetailsModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" id="fanDetailsModalBody">
+        <div class="table-state">Loading details…</div>
+      </div>
+
+      <div class="modal__foot" id="fanDetailsModalFoot">
+        <button type="button" class="btn btn--outline" id="closeFanDetailsBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Reject Reason Modal ===== -->
+  <dialog class="modal" id="rejectReasonModal">
+    <form class="modal__dialog modal__dialog--sm" id="rejectReasonForm" method="dialog">
+      <div class="modal__head">
+        <h2 style="color: var(--red);">Reject Fan Request</h2>
+        <button type="button" class="icon-btn modal__close" id="closeRejectModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="rejectRequestId" />
+        <p style="font-size: 0.9rem; color: var(--text-dim);">
+          Specify the reason why this fan submission is being rejected. This will be visible to the submitting user.
+        </p>
+
+        <div class="field">
+          <label for="rejectReasonText">Rejection Reason</label>
+          <textarea class="input" id="rejectReasonText" rows="3" placeholder="e.g. Design does not meet club trademark guidelines..." required></textarea>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelRejectBtn">Cancel</button>
+        <button type="submit" class="btn btn--danger" id="confirmRejectBtn">Reject Request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/fan-requests/fan-requests-list.js"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupons — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/coupons.css" />
+</head>
+<body data-page="coupons">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Coupons & Promo Codes</h1>
+          <p>Create and manage discount codes, special customer offers, and promotional campaigns.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="pageAction">
+            <button type="button" class="btn btn--gold" id="openAddCouponBtn">
+              <span data-icon="plus"></span> Create Coupon
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== KPIs ===== -->
+        <section class="stat-grid" aria-label="Coupon stats">
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="ticket"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Coupons</span>
+              <strong class="kpi__value" id="kpiTotal">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active Promotions</span>
+              <strong class="kpi__value is-green" id="kpiActive">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="percent"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Percentage Off</span>
+              <strong class="kpi__value" style="color: #c084fc;" id="kpiPercent">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="dollar"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Fixed Discount</span>
+              <strong class="kpi__value is-blue" id="kpiFixed">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search by coupon title or description..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fType">Type</label>
+            <select class="input" id="fType">
+              <option value="">All Types</option>
+              <option value="0">Percentage (%)</option>
+              <option value="1">Fixed Amount ($)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fVisibility">Visibility</label>
+            <select class="input" id="fVisibility">
+              <option value="">All Visibility</option>
+              <option value="0">Active / Public</option>
+              <option value="1">Inactive / Private</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Coupons Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Coupon</th>
+                  <th>Discount Value</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="couponsTableBody">
+                <tr><td colspan="5" class="table-state">Loading coupons…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ===== Pager ===== -->
+          <div class="pager" id="pagerWrap">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page">
+              <option value="8">8 per page</option>
+              <option value="16">16 per page</option>
+              <option value="24">24 per page</option>
+              <option value="48">48 per page</option>
+            </select>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Create Coupon Modal ===== -->
+  <dialog class="modal" id="addCouponModal">
+    <form class="modal__dialog modal__dialog--md" id="addCouponForm" method="dialog">
+      <div class="modal__head">
+        <h2>Create Promotional Coupon</h2>
+        <button type="button" class="icon-btn modal__close" id="closeAddCouponModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- Language Switcher for Titles -->
+        <div>
+          <label style="margin-bottom: 6px; display: block; font-weight: 600;">Coupon Details (Translations)</label>
+          <div class="lang-tab-row">
+            <button type="button" class="lang-tab-btn is-active" data-lang="en">English (Primary)</button>
+            <button type="button" class="lang-tab-btn" data-lang="ar">العربية (Arabic)</button>
+            <button type="button" class="lang-tab-btn" data-lang="es">Español (Spanish)</button>
+          </div>
+
+          <!-- English -->
+          <div class="lang-pane" id="pane_en">
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="addNameEn">Coupon Title (EN) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="addNameEn" type="text" placeholder="e.g. VIP Season Kickoff 20%" required />
+            </div>
+            <div class="field">
+              <label for="addDescEn">Description (EN) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <textarea class="input" id="addDescEn" rows="2" placeholder="Get 20% off on your entire cart..." required></textarea>
+            </div>
+          </div>
+
+          <!-- Arabic -->
+          <div class="lang-pane" id="pane_ar" hidden>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="addNameAr">عنوان الكوبون (العربية)</label>
+              <input class="input" id="addNameAr" type="text" placeholder="مثال: خصم بداية الموسم 20%" />
+            </div>
+            <div class="field">
+              <label for="addDescAr">الوصف (العربية)</label>
+              <textarea class="input" id="addDescAr" rows="2" placeholder="احصل على خصم 20% على طلبك..."></textarea>
+            </div>
+          </div>
+
+          <!-- Spanish -->
+          <div class="lang-pane" id="pane_es" hidden>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="addNameEs">Título del Cupón (Español)</label>
+              <input class="input" id="addNameEs" type="text" placeholder="e.g. Descuento de Temporada 20%" />
+            </div>
+            <div class="field">
+              <label for="addDescEs">Descripción (Español)</label>
+              <textarea class="input" id="addDescEs" rows="2" placeholder="Obtenga 20% de descuento..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="addCouponType">Discount Type</label>
+            <select class="input" id="addCouponType">
+              <option value="0">Percentage (%)</option>
+              <option value="1">Fixed Amount ($)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="addCouponVal" id="addCouponValLabel">Discount Percentage (%) <span style="color: var(--red); font-weight: 700;">*</span></label>
+            <input class="input" id="addCouponVal" type="number" step="0.01" min="0" max="100" placeholder="20" required />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="addMinOrder">Minimum Order Amount ($)</label>
+            <input class="input" id="addMinOrder" type="number" step="0.01" min="0" placeholder="0.00 (No minimum)" />
+          </div>
+
+          <div class="field">
+            <label for="addMaxDiscount">Max Discount Cap ($)</label>
+            <input class="input" id="addMaxDiscount" type="number" step="0.01" min="0" placeholder="e.g. 50.00" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="addRequiredPoints">Required Loyalty Points</label>
+            <input class="input" id="addRequiredPoints" type="number" min="0" placeholder="0 (Free to use)" />
+          </div>
+
+          <div class="field">
+            <label for="addVisibility">User Visibility</label>
+            <select class="input" id="addVisibility">
+              <option value="0">Active / Public</option>
+              <option value="1">Inactive / Private</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelAddCouponBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="saveAddCouponBtn">Create Coupon</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Edit Coupon Modal ===== -->
+  <dialog class="modal" id="editCouponModal">
+    <form class="modal__dialog modal__dialog--md" id="editCouponForm" method="dialog">
+      <div class="modal__head">
+        <h2>Edit Coupon</h2>
+        <button type="button" class="icon-btn modal__close" id="closeEditCouponModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="editCouponId" />
+
+        <!-- Language Switcher for Edit Titles & Descriptions -->
+        <div>
+          <label style="margin-bottom: 6px; display: block; font-weight: 600;">Coupon Details (Translations)</label>
+          <div class="lang-tab-row">
+            <button type="button" class="lang-tab-btn edit-lang-tab-btn is-active" data-lang="en">English (Primary)</button>
+            <button type="button" class="lang-tab-btn edit-lang-tab-btn" data-lang="ar">العربية (Arabic)</button>
+            <button type="button" class="lang-tab-btn edit-lang-tab-btn" data-lang="es">Español (Spanish)</button>
+          </div>
+
+          <!-- English -->
+          <div class="edit-lang-pane" id="edit_pane_en">
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="editNameEn">Coupon Title (EN) <span style="color: var(--red); font-weight: 700;">*</span></label>
+              <input class="input" id="editNameEn" type="text" placeholder="e.g. VIP Season Kickoff 20%" required />
+            </div>
+            <div class="field">
+              <label for="editDescEn">Description (EN)</label>
+              <textarea class="input" id="editDescEn" rows="2" placeholder="Get 20% off on your entire cart..."></textarea>
+            </div>
+          </div>
+
+          <!-- Arabic -->
+          <div class="edit-lang-pane" id="edit_pane_ar" hidden>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="editNameAr">عنوان الكوبون (العربية)</label>
+              <input class="input" id="editNameAr" type="text" placeholder="مثال: خصم بداية الموسم 20%" />
+            </div>
+            <div class="field">
+              <label for="editDescAr">الوصف (العربية)</label>
+              <textarea class="input" id="editDescAr" rows="2" placeholder="احصل على خصم 20% على طلبك..."></textarea>
+            </div>
+          </div>
+
+          <!-- Spanish -->
+          <div class="edit-lang-pane" id="edit_pane_es" hidden>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="editNameEs">Título del Cupón (Español)</label>
+              <input class="input" id="editNameEs" type="text" placeholder="e.g. Descuento de Temporada 20%" />
+            </div>
+            <div class="field">
+              <label for="editDescEs">Descripción (Español)</label>
+              <textarea class="input" id="editDescEs" rows="2" placeholder="Obtenga 20% de descuento..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="editCouponType">Discount Type</label>
+            <select class="input" id="editCouponType">
+              <option value="0">Percentage (%)</option>
+              <option value="1">Fixed Amount ($)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editCouponVal" id="editCouponValLabel">Discount Value</label>
+            <input class="input" id="editCouponVal" type="number" step="0.01" min="0" required />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="editMinOrder">Minimum Order ($)</label>
+            <input class="input" id="editMinOrder" type="number" step="0.01" min="0" />
+          </div>
+
+          <div class="field">
+            <label for="editMaxDiscount">Max Discount Cap ($)</label>
+            <input class="input" id="editMaxDiscount" type="number" step="0.01" min="0" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="editRequiredPoints">Required Points</label>
+            <input class="input" id="editRequiredPoints" type="number" min="0" />
+          </div>
+
+          <div class="field">
+            <label for="editVisibility">Visibility</label>
+            <select class="input" id="editVisibility">
+              <option value="0">Active / Public</option>
+              <option value="1">Inactive / Private</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelEditCouponBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="saveEditCouponBtn">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Assign Coupon Modal ===== -->
+  <dialog class="modal" id="assignCouponModal">
+    <form class="modal__dialog modal__dialog--sm" id="assignCouponForm" method="dialog">
+      <div class="modal__head">
+        <h2>Assign Coupon to Customer</h2>
+        <button type="button" class="icon-btn modal__close" id="closeAssignCouponModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="assignCouponId" />
+        <p style="font-size: 0.9rem; color: var(--text-dim);">
+          Directly credit this coupon into a specific customer's account for immediate redemption.
+        </p>
+
+        <div class="field">
+          <label for="assignUserId">Customer User ID <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <input class="input" id="assignUserId" type="text" placeholder="e.g. 1981c6f8-5f8d-4f50-81a5-1a8d49048d5f" required />
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelAssignCouponBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="confirmAssignCouponBtn">Assign to User</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Coupon Details & Audit Modal ===== -->
+  <dialog class="modal" id="couponDetailsModal">
+    <div class="modal__dialog modal__dialog--md">
+      <div class="modal__head">
+        <h2 id="couponDetailsTitle">Coupon Details & History</h2>
+        <button type="button" class="icon-btn modal__close" id="closeCouponDetailsModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal__body" id="couponDetailsBody" style="max-height: 480px; overflow-y: auto;">
+        <div class="table-state">Loading details…</div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="closeCouponDetailsBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/coupons/coupons-list.js"></script>
+</body>
+</html>

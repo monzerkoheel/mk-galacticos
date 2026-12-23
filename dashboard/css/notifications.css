@@ -1,0 +1,76 @@
+/**
+ * dashboard/css/notifications.css
+ * ------------------------------------------------------
+ * Styling for Notifications & Support Inbox.
+ * ------------------------------------------------------
+ */
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.notif-item.is-unread {
+  background: rgba(212, 175, 55, 0.04);
+  border-left: 3px solid var(--gold);
+}
+
+.notif-item__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notif-item__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notif-item__name {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.notif-item__email {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.notif-item__msg {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notif-item__time {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.reply-history-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

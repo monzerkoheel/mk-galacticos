@@ -1,5 +1,0 @@
-const root=document.documentElement,langBtn=document.getElementById('lang'),themeBtn=document.getElementById('theme');
-let lang=localStorage.getItem('mk-lang')||'en',theme=localStorage.getItem('mk-theme')||'dark';
-function applyLang(){root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);langBtn.textContent=lang==='en'?'AR':'EN';localStorage.setItem('mk-lang',lang)}
-function applyTheme(){root.classList.toggle('light',theme==='light');themeBtn.textContent=theme==='light'?'☾':'☼';localStorage.setItem('mk-theme',theme)}
-langBtn.onclick=()=>{lang=lang==='en'?'ar':'en';applyLang()};themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};document.getElementById('year').textContent=new Date().getFullYear();applyLang();applyTheme();

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/customers.css" />
+</head>
+<body data-page="customers">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Customers Directory</h1>
+          <p>View customer accounts, lifetime value, past orders, and manage account statuses.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== KPIs ===== -->
+        <section class="stat-grid" aria-label="Customer stats">
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="users"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Customers</span>
+              <strong class="kpi__value" id="kpiTotalCust">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active Accounts</span>
+              <strong class="kpi__value is-green" id="kpiActiveCust">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon kpi__icon--red" data-icon="alert"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Banned Accounts</span>
+              <strong class="kpi__value is-red" id="kpiBannedCust">0</strong>
+            </div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi__icon" data-icon="dollar"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Spend</span>
+              <strong class="kpi__value" style="color: var(--gold);" id="kpiSpendCust">$0.00</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search by customer name, email, or user ID..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus">
+              <option value="">All Accounts</option>
+              <option value="active">Active</option>
+              <option value="banned">Banned</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Customers Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Orders</th>
+                  <th>Total Spent</th>
+                  <th>Last Order</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr><td colspan="7" class="table-state">Loading customers…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ===== Pager ===== -->
+          <div class="pager" id="pagerWrap">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page">
+              <option value="8">8 per page</option>
+              <option value="16">16 per page</option>
+              <option value="24">24 per page</option>
+              <option value="48">48 per page</option>
+            </select>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Ban Customer Modal ===== -->
+  <dialog class="modal" id="banCustomerModal">
+    <form class="modal__dialog modal__dialog--sm" id="banCustomerForm" method="dialog">
+      <div class="modal__head">
+        <h2 style="color: var(--red);">Ban Customer Account</h2>
+        <button type="button" class="icon-btn modal__close" id="closeBanModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="banUserId" />
+        <p style="font-size: 0.9rem; color: var(--text-dim);">
+          Banning this user will immediately revoke their access and prevent new orders.
+        </p>
+
+        <div class="field">
+          <label for="banReasonText">Reason for Ban <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <textarea class="input" id="banReasonText" rows="3" placeholder="e.g. Fraudulent activity, policy violation..." required></textarea>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelBanBtn">Cancel</button>
+        <button type="submit" class="btn btn--danger" id="confirmBanBtn">Ban Customer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/customers/customers-list.js"></script>
+</body>
+</html>

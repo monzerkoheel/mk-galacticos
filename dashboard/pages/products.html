@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/products.css" />
+</head>
+<body data-page="products">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Products</h1>
+          <p>Manage and organize all products in your store.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="pageAction"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+
+        <!-- ===== Statistics ===== -->
+        <section class="stat-grid" id="stats" aria-label="Product numbers">
+          <article class="card kpi" data-stat="totalProducts">
+            <div class="kpi__icon" data-icon="cube"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Products</span>
+              <strong class="kpi__value">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="activeProducts">
+            <div class="kpi__icon" data-icon="analytics"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active Products</span>
+              <strong class="kpi__value is-green">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="outOfStockProducts">
+            <div class="kpi__icon kpi__icon--red" data-icon="cube"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Out of Stock</span>
+              <strong class="kpi__value is-red">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="lowStockProducts">
+            <div class="kpi__icon" data-icon="analytics"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Low Stock</span>
+              <strong class="kpi__value is-orange">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search products..." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fCollection">Collection</label>
+            <select class="input" id="fCollection"><option value="">All Collections</option></select>
+          </div>
+          <div class="field">
+            <label for="fAvailability">Availability</label>
+            <select class="input" id="fAvailability"><option value="">All</option></select>
+          </div>
+          <div class="field">
+            <label for="fPrint">Print</label>
+            <select class="input" id="fPrint"><option value="">All</option></select>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus"><option value="">All</option></select>
+          </div>
+          <button type="button" class="btn btn--gold-outline" id="clearFilters"><span data-icon="filter"></span>Clear Filters</button>
+        </section>
+
+        <!-- ===== Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Collection</th>
+                  <th>Gender</th>
+                  <th>Print</th>
+                  <th class="num">Price</th>
+                  <th class="num">Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page"></select>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/products/products-list.js"></script>
+</body>
+</html>

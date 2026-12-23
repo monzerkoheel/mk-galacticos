@@ -1,0 +1,278 @@
+/* ==========================================================
+   dashboard/css/layout.css
+   The shell every dashboard page sits in:
+   sidebar (left) + topbar + page content + footer.
+   The sidebar/topbar/footer markup is injected by js/layout.js,
+   so changing the menu is a one-file edit.
+   ========================================================== */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 20px 12px 12px;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  z-index: 40;
+}
+
+.sidebar__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0 16px;
+}
+.sidebar__brand img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+.sidebar__brand span {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.nav__group + .nav__group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.nav__link.is-active {
+  background: var(--gold-soft);
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.nav__link.is-active .icon {
+  color: var(--gold);
+}
+
+.nav__badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1a1405;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sidebar__user {
+  position: relative;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  text-align: left;
+}
+.user-card:hover {
+  border-color: var(--border-strong);
+}
+.user-card__text {
+  min-width: 0;
+  flex: 1;
+}
+.user-card__name {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-card__role {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.user-card .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.user-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 4px);
+  padding: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8);
+  z-index: 5;
+}
+
+/* ---------- Main column ---------- */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - 24px);
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0 18px;
+}
+.topbar__title {
+  padding-left: 16px;
+}
+.topbar__title h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.topbar__title p {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+.topbar__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-btn.menu-toggle {
+  display: none;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer {
+  padding: 22px 0 6px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.scrim {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 0;
+  }
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: var(--sidebar-w);
+    height: auto;
+    transform: translateX(calc(-100% - 24px));
+    transition: transform 0.25s ease;
+  }
+  .sidebar.is-open {
+    transform: none;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 30;
+  }
+  .scrim.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .icon-btn.menu-toggle {
+    display: inline-grid;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .topbar__title {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding-left: 0;
+  }
+  .topbar__right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar__title h1 {
+    font-size: 22px;
+  }
+  .topbar__right {
+    justify-content: space-between;
+  }
+}

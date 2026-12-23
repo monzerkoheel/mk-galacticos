@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legend Cards — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/legend-cards.css" />
+</head>
+<body data-page="legend-cards">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Legend Cards</h1>
+          <p>Manage exclusive authentic collector cards included in store orders.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="pageAction">
+            <button type="button" class="btn btn--gold" id="openAddCardBtn">
+              <span data-icon="plus"></span> Add Legend Card
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+        <!-- ===== KPIs ===== -->
+        <section class="stat-grid" aria-label="Legend card stats">
+          <article class="card kpi" data-stat="total">
+            <div class="kpi__icon" data-icon="star"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Legend Cards</span>
+              <strong class="kpi__value" id="statTotal">0</strong>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="active">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active In Store</span>
+              <strong class="kpi__value is-green" id="statActive">0</strong>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="inactive">
+            <div class="kpi__icon kpi__icon--red" data-icon="eye"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Inactive Cards</span>
+              <strong class="kpi__value is-red" id="statInactive">0</strong>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="avgPrice">
+            <div class="kpi__icon" data-icon="dollar"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Average Price</span>
+              <strong class="kpi__value" id="statAvgPrice">$0.00</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search by player or card name..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus">
+              <option value="">All Statuses</option>
+              <option value="0">Active</option>
+              <option value="1">Inactive</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fSort">Sort By</label>
+            <select class="input" id="fSort">
+              <option value="newest">Newest First</option>
+              <option value="name">Name (A-Z)</option>
+              <option value="priceDesc">Price: High to Low</option>
+              <option value="priceAsc">Price: Low to High</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--gold-outline" id="clearFilters">
+            <span data-icon="filter"></span>Clear Filters
+          </button>
+        </section>
+
+        <!-- ===== Collector Card Grid ===== -->
+        <section aria-label="Collector Cards Grid">
+          <div id="cardsGridLoading" class="table-state" style="padding: 40px 0;">Loading Legend Cards…</div>
+          <div id="cardsGridEmpty" class="table-state" style="padding: 40px 0;" hidden>No Legend Cards found.</div>
+          <div class="legend-grid" id="cardsGrid" hidden></div>
+        </section>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Add/Create Card Modal ===== -->
+  <dialog class="modal" id="addCardModal">
+    <form class="modal__dialog modal__dialog--md" id="addCardForm" method="dialog">
+      <div class="modal__head">
+        <h2>Add Collector Legend Card</h2>
+        <button type="button" class="icon-btn modal__close" id="closeAddModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="field">
+          <label for="addCardName">Card / Player Name <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <input class="input" id="addCardName" name="Name" type="text" placeholder="e.g. Lionel Messi — VIP Gold Edition" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="addCardPrice">Price ($) <span style="color: var(--red); font-weight: 700;">*</span></label>
+            <input class="input" id="addCardPrice" name="Price" type="number" step="0.01" min="0" placeholder="100.00" required />
+          </div>
+
+          <div class="field">
+            <label for="addCardStatus">Initial Status</label>
+            <select class="input" id="addCardStatus" name="Status">
+              <option value="0">Active (Available)</option>
+              <option value="1">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Card Image <span style="color: var(--red); font-weight: 700;">*</span></label>
+          <div class="image-dropzone" id="addCardDropzone">
+            <div id="addDropzonePrompt">
+              <span data-icon="upload" style="font-size: 2rem; color: var(--gold);"></span>
+              <p class="image-dropzone-prompt"><strong>Click to upload</strong> or drag & drop</p>
+              <span style="font-size: 0.75rem; color: var(--text-dim);">PNG, JPG, WEBP up to 5MB</span>
+            </div>
+            <img id="addCardPreview" alt="Card Preview" hidden />
+          </div>
+          <input type="file" id="addCardFileInput" accept="image/*" style="display: none;" required />
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelAddBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="saveAddBtn">Create Legend Card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Edit Card Modal ===== -->
+  <dialog class="modal" id="editCardModal">
+    <form class="modal__dialog modal__dialog--md" id="editCardForm" method="dialog">
+      <div class="modal__head">
+        <h2>Edit Legend Card</h2>
+        <button type="button" class="icon-btn modal__close" id="closeEditModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="editCardId" />
+
+        <div class="field">
+          <label for="editCardName">Card / Player Name</label>
+          <input class="input" id="editCardName" name="Name" type="text" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field">
+            <label for="editCardPrice">Price ($)</label>
+            <input class="input" id="editCardPrice" name="Price" type="number" step="0.01" min="0" required />
+          </div>
+
+          <div class="field">
+            <label for="editCardStatus">Status</label>
+            <select class="input" id="editCardStatus" name="Status">
+              <option value="0">Active</option>
+              <option value="1">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Replace Card Image (Optional)</label>
+          <div class="image-dropzone" id="editCardDropzone">
+            <img id="editCardPreview" alt="Card Preview" />
+            <p class="image-dropzone-prompt" style="margin-top: 6px;">Click or drag to replace image</p>
+          </div>
+          <input type="file" id="editCardFileInput" accept="image/*" style="display: none;" />
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelEditBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="saveEditBtn">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Audit Logs Modal ===== -->
+  <dialog class="modal" id="auditModal">
+    <div class="modal__dialog modal__dialog--md">
+      <div class="modal__head">
+        <h2><span data-icon="clock"></span> Legend Card Activity History</h2>
+        <button type="button" class="icon-btn modal__close" id="closeAuditModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal__body" id="auditModalBody" style="max-height: 450px; overflow-y: auto;">
+        <div class="table-state">Loading history…</div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="closeAuditBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/legend-cards/legend-cards-list.js"></script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+/**
+ * dashboard/css/customer-details.css
+ * ------------------------------------------------------
+ * Full Customer Profile & Activity Page Styling.
+ * ------------------------------------------------------
+ */
+
+.customer-topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.customer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .customer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.customer-col-main,
+.customer-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Stat Metrics Grid */
+.customer-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .customer-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.customer-metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.customer-metric-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.customer-metric-card__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.customer-metric-card__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.customer-metric-card__value.is-gold {
+  color: var(--gold);
+}
+
+.customer-metric-card__sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Side Column Profile Card */
+.customer-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.customer-avatar-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.customer-avatar-large {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(232, 184, 58, 0.2);
+}
+
+.customer-profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.customer-profile-email {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+.customer-profile-details-list {
+  width: 100%;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.customer-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.customer-detail-row .label {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.customer-detail-row .value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Shipping Addresses */
+.customer-address-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.customer-address-item:last-child {
+  margin-bottom: 0;
+}
+
+.customer-address-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.customer-address-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.customer-address-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.customer-address-phone {
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Customer Orders Table */
+.customer-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.customer-orders-table th {
+  text-align: left;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.customer-orders-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+.customer-orders-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fan Submissions Cards inside Customer Page */
+.customer-fans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.customer-fan-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.customer-fan-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.customer-fan-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #0d0e12;
+  border: 1px solid var(--border);
+}
+
+.customer-fan-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-fan-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-fan-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* ========================================================
+   Customer Tabs Bar & Panes
+   ======================================================== */
+.customer-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.customer-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.customer-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.customer-tab-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.customer-tab-btn.is-active {
+  color: #0b0c10;
+  background: var(--gold);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(232, 184, 58, 0.25);
+}
+
+.customer-tab-btn.is-active .tab-count-badge {
+  background: rgba(0, 0, 0, 0.2);
+  color: #0b0c10;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.tab-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.tab-count-badge.is-gold {
+  color: var(--gold);
+  border-color: rgba(232, 184, 58, 0.3);
+}
+
+.customer-tab-pane {
+  animation: fadeInPane 0.25s ease forwards;
+}
+
+@keyframes fadeInPane {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================
+   Loyalty Tab Styling
+   ======================================================== */
+.loyalty-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .loyalty-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loyalty-stat-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.loyalty-stat-card__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.loyalty-stat-card__value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.loyalty-stat-card__value.is-gold {
+  color: var(--gold);
+}
+
+.loyalty-stat-card__sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.loyalty-tier-progress-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.loyalty-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c99826, #e8b83a, #f7d570);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.loyalty-info-box {
+  background: rgba(232, 184, 58, 0.05);
+  border: 1px dashed rgba(232, 184, 58, 0.35);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+
+.loyalty-info-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ========================================================
+   Customer Coupons Grid & Cards
+   ======================================================== */
+.customer-coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.customer-coupon-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.customer-coupon-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.customer-coupon-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.customer-coupon-card__code {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  background: rgba(232, 184, 58, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px dashed rgba(232, 184, 58, 0.4);
+}
+
+.customer-coupon-card__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.customer-coupon-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-dim);
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Empty Tab State */
+.empty-tab-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-tab-state__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+/* ========================================================
+   Vertical Shipping Addresses Cards (Grid)
+   ======================================================== */
+.customer-addresses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.customer-address-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.customer-address-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.customer-address-card.is-default {
+  border-color: rgba(232, 184, 58, 0.4);
+  background: linear-gradient(180deg, rgba(232, 184, 58, 0.04) 0%, var(--surface-2) 100%);
+}
+
+.customer-address-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.customer-address-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(232, 184, 58, 0.12);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.customer-address-card__recipient {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-address-card__recipient h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-address-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.customer-address-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customer-address-card__field strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.customer-address-card__foot {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ========================================================
+   Customer Audit Trail & Timeline
+   ======================================================== */
+.customer-audit-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.customer-audit-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.audit-timeline-item {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.audit-timeline-item:hover {
+  border-color: rgba(232, 184, 58, 0.35);
+}
+
+.audit-timeline-item::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 8px rgba(232, 184, 58, 0.6);
+}
+
+.audit-timeline-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.audit-timeline-item__actor {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.audit-timeline-item__desc {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.audit-timeline-item__meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

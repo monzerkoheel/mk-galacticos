@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/products.css" />
+  <link rel="stylesheet" href="../css/collections.css" />
+</head>
+<body data-page="collections">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <h1>Collections</h1>
+          <p>Manage all collections (categories) in your store.</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div id="pageAction"></div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page">
+
+        <!-- ===== Numbers ===== -->
+        <section class="stat-grid" aria-label="Collection numbers">
+          <article class="card kpi" data-stat="total">
+            <div class="kpi__icon" data-icon="folder"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Total Collections</span>
+              <strong class="kpi__value">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="active">
+            <div class="kpi__icon" data-icon="check"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Active Collections</span>
+              <strong class="kpi__value is-green">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="inactive">
+            <div class="kpi__icon kpi__icon--red" data-icon="eye"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Inactive Collections</span>
+              <strong class="kpi__value is-red">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+          <article class="card kpi" data-stat="empty">
+            <div class="kpi__icon" data-icon="cube"></div>
+            <div class="kpi__body">
+              <span class="kpi__label">Without Products</span>
+              <strong class="kpi__value is-orange">0</strong>
+              <span class="kpi__delta">&nbsp;</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===== Filters ===== -->
+        <section class="card filters--collections" aria-label="Filters">
+          <div class="field">
+            <label for="fSearch">Search</label>
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input class="input input--search" id="fSearch" type="search" placeholder="Search collections..." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select class="input" id="fStatus"><option value="">All</option></select>
+          </div>
+          <button type="button" class="btn btn--gold-outline" id="clearFilters"><span data-icon="filter"></span>Clear Filters</button>
+        </section>
+
+        <!-- ===== Table ===== -->
+        <section class="card panel">
+          <div class="table-wrap">
+            <table class="table collections-table">
+              <thead>
+                <tr>
+                  <th class="col-th-order"><button type="button" class="sort-btn" data-sort="order">Order <span class="sort-ind"></span></button></th>
+                  <th class="col-th-name"><button type="button" class="sort-btn" data-sort="name">Collection <span class="sort-ind"></span></button></th>
+                  <th class="col-th-products"><button type="button" class="sort-btn" data-sort="products">Products <span class="sort-ind"></span></button></th>
+                  <th class="col-th-status"><button type="button" class="sort-btn" data-sort="status">Status <span class="sort-ind"></span></button></th>
+                  <th class="col-th-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="collectionsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span id="pagerInfo"></span>
+            <div class="pager__nav" id="pagerNav"></div>
+            <select class="select" id="pageSize" aria-label="Rows per page"></select>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/collections/collections-list.js"></script>
+</body>
+</html>

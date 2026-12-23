@@ -1,0 +1,165 @@
+/**
+ * site/css/theme.css
+ * ------------------------------------------------------
+ * Design Tokens & Multi-Theme System (Dark / Light) + RTL Typography
+ * MK Galácticos Customer Portal
+ * ------------------------------------------------------
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================
+   1. Theme Color Palettes
+   ========================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Surfaces & Backgrounds - Pure Obsidian / Deep Pitch Black */
+  --bg-body: #000000;
+  --bg-primary: #060709;
+  --bg-surface: #0a0b0e;
+  --bg-card: #0f1015;
+  --bg-card-hover: #14151c;
+  --bg-glass: rgba(5, 6, 8, 0.94);
+  --bg-input: #121318;
+  --bg-pill: #13141a;
+
+  /* Borders & Dividers */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-gold: rgba(245, 158, 11, 0.4);
+  --border-gold-glow: rgba(245, 158, 11, 0.65);
+
+  /* Typography */
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-dim: #4b5563;
+
+  /* Luxury Gold / Amber Accents */
+  --gold-primary: #f59e0b;
+  --gold-hover: #d97706;
+  --gold-dark: #b45309;
+  --gold-light: rgba(245, 158, 11, 0.15);
+  --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  --gold-glow: 0 0 25px rgba(245, 158, 11, 0.35);
+
+  /* Feedback Colors */
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.9);
+  --shadow-gold: 0 8px 30px rgba(245, 158, 11, 0.25);
+
+  /* Hero & Custom Cards */
+  --hero-card-bg: rgba(14, 16, 22, 0.88);
+  --hero-sky-gradient: radial-gradient(circle at 75% 30%, #171d2b 0%, #06080d 65%, #000000 100%);
+  --collection-classic-bg: #0d0e12;
+  --collection-national-bg: #0d0e12;
+  --collection-women-bg: #0d0e12;
+  --collection-player-bg: #0d0e12;
+}
+
+[data-theme="light"] {
+  /* Surfaces & Backgrounds */
+  --bg-body: #faf6f0;
+  --bg-primary: #ffffff;
+  --bg-surface: #f4eee3;
+  --bg-card: #ffffff;
+  --bg-card-hover: #faf7f2;
+  --bg-glass: rgba(250, 246, 240, 0.95);
+  --bg-input: #ffffff;
+  --bg-pill: #ede5d8;
+
+  /* Borders & Dividers */
+  --border-color: #ede2d3;
+  --border-hover: #decfbd;
+  --border-gold: rgba(224, 148, 20, 0.4);
+  --border-gold-glow: rgba(224, 148, 20, 0.65);
+
+  /* Typography */
+  --text-primary: #111317;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-dim: #9ca3af;
+
+  /* Luxury Gold / Amber Accents */
+  --gold-primary: #e09414;
+  --gold-hover: #c9800a;
+  --gold-dark: #a16404;
+  --gold-light: rgba(224, 148, 20, 0.12);
+  --gold-gradient: linear-gradient(135deg, #f5a623 0%, #e09414 50%, #b87304 100%);
+  --gold-glow: 0 0 20px rgba(224, 148, 20, 0.25);
+
+  /* Feedback Colors */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --color-info: #2563eb;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(18, 20, 26, 0.04);
+  --shadow-md: 0 8px 24px rgba(18, 20, 26, 0.07);
+  --shadow-lg: 0 16px 40px rgba(18, 20, 26, 0.1);
+  --shadow-gold: 0 8px 30px rgba(224, 148, 20, 0.18);
+
+  /* Hero & Custom Cards */
+  --hero-card-bg: rgba(255, 255, 255, 0.95);
+  --hero-sky-gradient: radial-gradient(circle at 75% 30%, #e8e3dc 0%, #f4eee5 65%, #faf6f0 100%);
+  --collection-classic-bg: #f5eee4;
+  --collection-national-bg: #f5eee4;
+  --collection-women-bg: #f5eee4;
+  --collection-player-bg: #f5eee4;
+}
+
+/* ==========================================================
+   2. Typography & Direction (LTR vs RTL)
+   ========================================================== */
+
+:root {
+  --font-en: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --container-max: 1260px;
+}
+
+html {
+  font-family: var(--font-en);
+  font-size: 16px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  color-scheme: dark light;
+}
+
+html[dir="rtl"],
+html[lang="ar"] {
+  font-family: var(--font-ar);
+  letter-spacing: normal;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}

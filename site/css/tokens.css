@@ -1,0 +1,107 @@
+/* ==========================================================
+   site/css/tokens.css
+   Every color / size of the website lives here as a variable.
+   Dark is the default; light overrides it via <html data-theme="light">.
+   Change a value here and the whole site follows.
+   ========================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #08080a;
+  --bg-elev: #0f0f12;
+  --surface: #141418;
+  --surface-2: #1b1b21;
+  --surface-3: #24242c;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-gold: rgba(242, 182, 50, 0.38);
+
+  --text: #f5f1e8;
+  --text-2: #b7b1a5;
+  --text-3: #7f796e;
+  --heading: #ffffff;
+
+  --accent: #f2b632;
+  --accent-2: #f8cd63;
+  --accent-ink: #1a1405;
+  --accent-soft: rgba(242, 182, 50, 0.12);
+
+  --success: #3ddc84;
+  --danger: #ff5a5f;
+
+  --header-bg: rgba(8, 8, 10, 0.82);
+  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+  --glow: radial-gradient(900px 420px at 80% -10%, rgba(242, 182, 50, 0.08), transparent 60%);
+
+  /* hero */
+  --hero-shade: linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.25) 45%, rgba(8, 8, 10, 0) 70%);
+  --hero-card: rgba(20, 20, 24, 0.62);
+
+  /* collection tile backdrops (the cover photos are cut-outs, so every tile needs its own) */
+  --tile-a: radial-gradient(120% 80% at 50% 0%, rgba(242, 182, 50, 0.32), transparent 62%), linear-gradient(180deg, #2a2412 0%, #0e0d0a 100%);
+  --tile-b: radial-gradient(110% 90% at 85% 40%, rgba(90, 140, 220, 0.30), transparent 60%), linear-gradient(135deg, #141c2c 0%, #0b0d12 100%);
+  --tile-c: radial-gradient(110% 80% at 50% 10%, rgba(150, 110, 235, 0.34), transparent 62%), linear-gradient(180deg, #231a3d 0%, #0d0b14 100%);
+  --tile-w: radial-gradient(110% 90% at 85% 40%, rgba(235, 120, 150, 0.26), transparent 60%), linear-gradient(135deg, #2a141c 0%, #0f0a0c 100%);
+  --tile-text: #ffffff;
+  --tile-text-2: rgba(255, 255, 255, 0.78);
+
+  --promo-a: linear-gradient(135deg, #1a1a22 0%, #0f0f13 100%);
+  --promo-b: linear-gradient(135deg, #3a2d0d 0%, #14110a 100%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f8f6f0;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #dde3e8; /* Ice Silver */
+  --surface-3: #c9d2d9;
+  --line: rgba(58, 15, 52, 0.12);
+  --line-strong: rgba(58, 15, 52, 0.22);
+  --line-gold: rgba(234, 170, 0, 0.45);
+
+  --text: #3a0f34; /* Deep Aubergine */
+  --text-2: #63365c;
+  --text-3: #8c6786;
+  --heading: #3a0f34;
+
+  --accent: #eaaa00; /* Marigold */
+  --accent-2: #f7b71d;
+  --accent-ink: #1f071b;
+  --accent-soft: rgba(234, 170, 0, 0.16);
+
+  --success: #1f9d57;
+  --danger: #d93a3f;
+
+  --header-bg: rgba(248, 246, 240, 0.92);
+  --shadow: 0 18px 44px -22px rgba(58, 15, 52, 0.25);
+  --glow: radial-gradient(900px 420px at 80% -10%, rgba(234, 170, 0, 0.14), transparent 60%);
+
+  --hero-shade: linear-gradient(90deg, rgba(248, 246, 240, 0.82) 0%, rgba(248, 246, 240, 0.20) 45%, rgba(248, 246, 240, 0) 70%);
+  --hero-card: rgba(255, 255, 255, 0.85);
+
+  --tile-a: radial-gradient(120% 80% at 50% 0%, rgba(234, 170, 0, 0.28), transparent 62%), linear-gradient(180deg, #f9f2e3 0%, #efe4cc 100%);
+  --tile-b: radial-gradient(110% 90% at 85% 40%, rgba(110, 150, 230, 0.24), transparent 60%), linear-gradient(135deg, #ebf1f8 0%, #dce5f1 100%);
+  --tile-c: radial-gradient(110% 80% at 50% 10%, rgba(150, 110, 235, 0.26), transparent 62%), linear-gradient(180deg, #f0e8fa 0%, #e2d3f5 100%);
+  --tile-w: radial-gradient(110% 90% at 85% 40%, rgba(235, 120, 150, 0.22), transparent 60%), linear-gradient(135deg, #f8e6ed 0%, #eed5e0 100%);
+  --tile-text: #3a0f34;
+  --tile-text-2: #63365c;
+
+  --promo-a: linear-gradient(135deg, #f2eaf9 0%, #e5d5f5 100%);
+  --promo-b: linear-gradient(135deg, #fff0cc 0%, #ffe094 100%);
+}
+
+:root {
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --container: 1240px;
+  --header-h: 76px;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+[lang="ar"] {
+  --font: "Cairo", "Inter", "Segoe UI", system-ui, sans-serif;
+}

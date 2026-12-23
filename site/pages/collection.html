@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection Showcase — MK Galácticos Official Jersey House</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css?v=2" />
+  <link rel="stylesheet" href="../css/products.css?v=2" />
+  <link rel="stylesheet" href="../css/collections.css" />
+  <script src="../js/core/boot.js"></script>
+</head>
+<body>
+
+  <!-- Site Header Mount Point -->
+  <div id="siteHeader"></div>
+
+  <main class="collection-detail-page">
+    <div class="container">
+      <!-- Thematic Collection Hero Banner -->
+      <section id="collection-banner" class="collection-detail-hero">
+        <!-- Rendered dynamically by JS with theme, SVG art & crisp player cutout -->
+      </section>
+
+      <!-- Toolbar: Count, Sort & Back button -->
+      <div class="collection-toolbar">
+        <div class="collection-toolbar__left">
+          <span id="collection-count" class="collection-count-badge">0 Products</span>
+        </div>
+        <div class="collection-toolbar__right">
+          <select id="collectionSortSelect" class="sort-select" aria-label="Sort products">
+            <option value="default" data-i18n="catalog.newest">Newest First</option>
+            <option value="oldest" data-i18n="catalog.oldest">Oldest First</option>
+            <option value="price-asc" data-i18n="catalog.priceAsc">Price: Low to High</option>
+            <option value="price-desc" data-i18n="catalog.priceDesc">Price: High to Low</option>
+          </select>
+          <a href="collections.html" class="btn-back-collections" data-i18n="collections.backToCollections">
+            ← Back to Collections
+          </a>
+        </div>
+      </div>
+
+      <!-- Proper Multi-Column Product Grid -->
+      <div class="products-grid-view" id="collection-products-grid">
+        <!-- Products populated here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer Mount Point -->
+  <div id="siteFooter"></div>
+
+  <script type="module">
+    import { initApp } from "../js/core/app.js";
+    import { initCollectionPage } from "../js/pages/collection.js";
+
+    await initApp({ active: "collections" });
+    await initCollectionPage();
+  </script>
+</body>
+</html>

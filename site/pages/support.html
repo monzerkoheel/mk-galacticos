@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support & Help Center — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .support-hero {
+      padding: 50px 0 30px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 36px;
+      padding: 48px 0;
+    }
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 16px 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item p {
+      padding: 0 20px 16px;
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .policy-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header__top">
+        <a href="../index.html" class="site-brand">
+          <img src="../../assets/images/DbLogo.png" alt="MK Galácticos" />
+          <div class="site-brand__text">
+            <span class="site-brand__title">MK <span>GALÁCTICOS</span></span>
+          </div>
+        </a>
+
+        <div class="site-header__actions">
+          <a href="../index.html" class="btn btn--sm btn--outline">
+            &larr; <span data-i18n="nav.home">Home</span>
+          </a>
+          <button type="button" class="header-icon-btn" data-action="toggle-theme" id="themeToggleBtn" aria-label="Toggle Theme">
+            <span data-theme-icon></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Support Hero -->
+  <section class="support-hero">
+    <div class="site-container site-container--narrow">
+      <span class="badge badge--gold" style="margin-bottom: 12px;">MK CARE & ASSISTANCE</span>
+      <h1 style="font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 10px;">How Can We Help You?</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin: 0;">
+        Frequently asked questions, direct inquiry dispatch, shipping guides, and store policies.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Support Grid -->
+  <main class="site-main">
+    <div class="site-container">
+      <div class="support-grid">
+        
+        <!-- Col 1: Contact Support Form (Direct to API) -->
+        <div>
+          <div class="policy-box">
+            <h2 style="font-size: 1.4rem; color: var(--gold-primary); margin-bottom: 8px;">Direct Support Message</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+              Have a question about an order, customized jersey print, or delivery? Send our team a message directly.
+            </p>
+
+            <form id="contactSupportForm" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="field">
+                <label for="cName" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; display: block;">Full Name</label>
+                <input class="input" id="cName" type="text" placeholder="e.g. Karim Ahmed" required />
+              </div>
+
+              <div class="field">
+                <label for="cEmail" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; display: block;">Email Address</label>
+                <input class="input" id="cEmail" type="email" placeholder="you@domain.com" required />
+              </div>
+
+              <div class="field">
+                <label for="cMessage" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; display: block;">Your Inquiry / Message</label>
+                <textarea class="input" id="cMessage" rows="5" placeholder="Detail your inquiry, kit question, or order number..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--gold" id="sendSupportBtn" style="align-self: flex-start; padding: 12px 28px;">
+                Send Message &rarr;
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Col 2: FAQs -->
+        <div>
+          <h2 style="font-size: 1.4rem; color: var(--text-primary); margin-bottom: 16px;">Frequently Asked Questions</h2>
+          
+          <details class="faq-item" open>
+            <summary>Are your football kits 100% authentic? <span>+</span></summary>
+            <p>Yes. Every jersey at MK Galácticos is crafted using authentic breathable aero-mesh materials, matching official player specifications, accurate embroidery, and tournament badge detailing.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the Legend Card system work? <span>+</span></summary>
+            <p>Every jersey purchase includes an exclusive VIP Gold collector card representing the player or era of the shirt. You can view, collect, and trade these cards physically and in your account gallery.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I customize my name and number? <span>+</span></summary>
+            <p>Absolutely. During product selection, you can enter any custom name and squad number with official club typography and font alignment.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What are your delivery times and shipping rates? <span>+</span></summary>
+            <p>Standard express shipping takes 2 to 4 business days locally and 5 to 8 business days worldwide with door-to-door tracking.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is your return and exchange policy? <span>+</span></summary>
+            <p>Unworn items with tags can be exchanged or returned within 14 days of delivery. Custom-printed jerseys with personalized names cannot be returned unless a manufacturing defect exists.</p>
+          </details>
+        </div>
+
+      </div>
+
+      <!-- Full Width Store Policies & Terms -->
+      <section style="padding-bottom: 60px;">
+        <div class="policy-box" id="shipping">
+          <h3 style="color: var(--gold-primary); font-size: 1.15rem; margin-bottom: 8px;">Shipping & Delivery Policy</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0; line-height: 1.7;">
+            Orders are processed within 24 hours of confirmation. You will receive an automated tracking code via email and SMS. We partner with DHL Express and premium local couriers to guarantee safe delivery of delicate retro kits and collector cards.
+          </p>
+        </div>
+
+        <div class="policy-box" id="terms">
+          <h3 style="color: var(--gold-primary); font-size: 1.15rem; margin-bottom: 8px;">Terms of Service & Privacy</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0; line-height: 1.7;">
+            By placing an order with MK Galácticos, you agree to our standard terms of purchase. We protect customer privacy with bank-grade 256-bit SSL encryption. Customer payment credentials are never stored on our servers and are handled directly by certified payment gateways.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-bottom">
+        &copy; 2026 MK Galácticos. <span data-i18n="footer.rights">All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="site-toast-container" id="siteToastContainer"></div>
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module">
+    import { sendSupportMessage } from "../js/site-api.js";
+    import { showSiteToast } from "../js/home.js";
+
+    const form = document.getElementById("contactSupportForm");
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("sendSupportBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      const payload = {
+        name: document.getElementById("cName").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        message: document.getElementById("cMessage").value.trim(),
+      };
+
+      try {
+        const res = await sendSupportMessage(payload);
+        btn.disabled = false;
+        btn.textContent = "Send Message →";
+
+        if (res.ok) {
+          showSiteToast("Message sent! Our support team will email you shortly.");
+          form.reset();
+        } else {
+          showSiteToast(res.data?.message || "Failed to send message. Please retry.");
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Send Message →";
+        showSiteToast("Network error. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

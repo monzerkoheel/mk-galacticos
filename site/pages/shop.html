@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Football Jerseys — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar">
+    <div class="site-container">
+      <span data-i18n="announcement">Exclusive Retro & Galácticos Drops | Free Shipping on orders over $150</span>
+    </div>
+  </aside>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header__inner">
+        <a href="../index.html" class="site-brand">
+          <img src="../../assets/images/DbLogo.png" alt="MK Galácticos" />
+          <div class="site-brand__text">
+            <span class="site-brand__title">MK <span>GALÁCTICOS</span></span>
+            <span class="site-brand__sub">Official Jersey House</span>
+          </div>
+        </a>
+
+        <nav class="site-nav">
+          <a href="../index.html" class="site-nav__link" data-i18n="nav.home">Home</a>
+          <a href="shop.html" class="site-nav__link is-active" data-i18n="nav.shop">Shop Jerseys</a>
+          <a href="collections.html" class="site-nav__link" data-i18n="nav.collections">Collections</a>
+          <a href="legend-cards.html" class="site-nav__link" data-i18n="nav.legendCards">Legend Cards</a>
+          <a href="fan-designs.html" class="site-nav__link" data-i18n="nav.fanKits">Fan Studio</a>
+          <a href="support.html" class="site-nav__link" data-i18n="nav.support">Support</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <!-- Lang Dropdown -->
+          <div class="lang-dropdown">
+            <button type="button" class="lang-dropdown__btn" id="langDropdownBtn">
+              <span id="currentLangCode">EN</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="lang-dropdown__menu">
+              <button type="button" class="lang-dropdown__item is-selected" data-action="change-lang" data-lang="en">
+                <img src="../../assets/images/en.png" alt="English" width="20" height="14" />
+                <span>English</span>
+              </button>
+              <button type="button" class="lang-dropdown__item" data-action="change-lang" data-lang="ar">
+                <img src="../../assets/images/ar.png" alt="العربية" width="20" height="14" />
+                <span>العربية</span>
+              </button>
+              <button type="button" class="lang-dropdown__item" data-action="change-lang" data-lang="es">
+                <img src="../../assets/images/es.png" alt="Español" width="20" height="14" />
+                <span>Español</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button type="button" class="icon-btn" data-action="toggle-theme" id="themeToggleBtn" aria-label="Toggle Theme">
+            <span data-theme-icon></span>
+          </button>
+
+          <!-- Cart -->
+          <a href="cart.html" class="icon-btn" aria-label="Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="badge-counter" data-cart-count hidden>0</span>
+          </a>
+
+          <!-- Auth -->
+          <a href="../../auth/login.html" class="btn btn--sm btn--gold" id="navAuthBtn" data-i18n="nav.login">
+            Sign In
+          </a>
+
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer__head">
+      <div class="site-brand">
+        <img src="../../assets/images/DbLogo.png" alt="MK Galácticos" style="height: 38px;" />
+        <span class="site-brand__title">MK <span>GALÁCTICOS</span></span>
+      </div>
+      <button type="button" class="icon-btn" id="mobileDrawerClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="../index.html" class="mobile-drawer__link" data-i18n="nav.home">Home</a>
+      <a href="shop.html" class="mobile-drawer__link is-active" data-i18n="nav.shop">Shop Jerseys</a>
+      <a href="collections.html" class="mobile-drawer__link" data-i18n="nav.collections">Collections</a>
+      <a href="legend-cards.html" class="mobile-drawer__link" data-i18n="nav.legendCards">Legend Cards</a>
+      <a href="fan-designs.html" class="mobile-drawer__link" data-i18n="nav.fanKits">Fan Studio</a>
+      <a href="support.html" class="mobile-drawer__link" data-i18n="nav.support">Support</a>
+    </nav>
+    <div class="mobile-drawer__foot">
+      <div class="mobile-drawer__pref-row">
+        <span style="font-size: 0.85rem; font-weight: 600;" data-i18n="lang.switch">Language:</span>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="btn btn--sm btn--glass" data-action="change-lang" data-lang="en">EN</button>
+          <button type="button" class="btn btn--sm btn--glass" data-action="change-lang" data-lang="ar">عربي</button>
+          <button type="button" class="btn btn--sm btn--glass" data-action="change-lang" data-lang="es">ES</button>
+        </div>
+      </div>
+      <a href="../../auth/login.html" class="btn btn--gold w-100" id="mobileNavAuthBtn" data-i18n="nav.login">Sign In</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="site-main">
+    <section style="padding: 40px 0 20px; background: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+      <div class="site-container">
+        <h1 style="font-size: 2.2rem; margin: 0 0 6px;" data-i18n="nav.shop">Shop Football Jerseys</h1>
+        <p style="margin: 0; color: var(--text-muted);">Authentic official match jerseys, retro editions, and club classics.</p>
+      </div>
+    </section>
+
+    <div class="site-container" style="padding-top: 40px; padding-bottom: 80px;">
+      <div class="grid-responsive-cards" id="shopCatalogGrid">
+        <div class="table-state" style="grid-column: 1 / -1; padding: 40px 0;">
+          <span data-i18n="common.loading">Loading jerseys catalog...</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 MK Galácticos. <span data-i18n="footer.rights">All rights reserved.</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

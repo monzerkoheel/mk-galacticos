@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Details — MK Galácticos</title>
+  <link rel="icon" type="image/png" href="../../assets/images/db-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard-theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard-home.css" />
+  <link rel="stylesheet" href="../css/customer-details.css" />
+</head>
+<body data-page="customers">
+
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"></button>
+
+        <div class="topbar__title">
+          <div class="customer-topbar-meta">
+            <h1 id="customerTitle">Customer Details</h1>
+            <span id="customerStatusBadge" class="badge badge--green" hidden>Active</span>
+          </div>
+          <p id="customerSubtitle">Customer Overview, Lifetime Value & Order History</p>
+        </div>
+
+        <div class="topbar__right">
+          <div class="topbar__actions" data-slot="topbar-actions"></div>
+          <div class="editor-actions" id="customerTopActions">
+            <button type="button" class="btn btn--outline" id="banCustomerTopBtn" style="color: var(--red);">
+              <span data-icon="alert"></span><span>Ban Account</span>
+            </button>
+            <button type="button" class="btn btn--outline" id="unbanCustomerTopBtn" style="color: var(--green);" hidden>
+              <span data-icon="check"></span><span>Unban Account</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notice notice--error" id="pageError" hidden>
+        <span data-icon="alert"></span>
+        <span id="pageErrorText"></span>
+        <button type="button" class="btn btn--sm" id="retryBtn">Retry</button>
+      </div>
+
+      <main class="page" id="pageMain">
+        <div id="customerLoading" class="table-state" style="padding: 60px 0;">Loading customer profile…</div>
+
+        <div id="customerContent" class="customer-layout" hidden>
+          <!-- Main Content Column -->
+          <div class="customer-col-main">
+            <!-- Metrics Summary Cards -->
+            <section class="customer-metrics-grid">
+              <article class="customer-metric-card">
+                <span class="customer-metric-card__label">Lifetime Spend</span>
+                <strong class="customer-metric-card__value is-gold" id="metricTotalSpend">$0.00</strong>
+                <span class="customer-metric-card__sub">Across all orders</span>
+              </article>
+
+              <article class="customer-metric-card">
+                <span class="customer-metric-card__label">Total Orders</span>
+                <strong class="customer-metric-card__value" id="metricOrdersCount">0</strong>
+                <span class="customer-metric-card__sub" id="metricLastOrder">No orders yet</span>
+              </article>
+
+              <article class="customer-metric-card">
+                <span class="customer-metric-card__label">Average Order</span>
+                <strong class="customer-metric-card__value" id="metricAvgOrder">$0.00</strong>
+                <span class="customer-metric-card__sub">Value per order</span>
+              </article>
+
+              <article class="customer-metric-card">
+                <span class="customer-metric-card__label">Customer Status</span>
+                <strong class="customer-metric-card__value" id="metricAccountState" style="font-size: 1.25rem;">Active</strong>
+                <span class="customer-metric-card__sub" id="metricMemberSince">Member</span>
+              </article>
+            </section>
+
+            <!-- Customer Tabs Bar -->
+            <nav class="customer-tabs-bar" role="tablist" aria-label="Customer Sections">
+              <button type="button" class="customer-tab-btn is-active" data-tab="orders" role="tab" aria-selected="true">
+                <span data-icon="bag"></span>
+                <span>Past Orders</span>
+                <span class="tab-count-badge" id="tabOrdersBadge">0</span>
+              </button>
+
+              <button type="button" class="customer-tab-btn" data-tab="fan-requests" role="tab" aria-selected="false">
+                <span data-icon="heart"></span>
+                <span>Fan Requests</span>
+                <span class="tab-count-badge" id="tabFansBadge">0</span>
+              </button>
+
+              <button type="button" class="customer-tab-btn" data-tab="coupons" role="tab" aria-selected="false">
+                <span data-icon="ticket"></span>
+                <span>Coupons & Gifts</span>
+                <span class="tab-count-badge" id="tabCouponsBadge">0</span>
+              </button>
+
+              <button type="button" class="customer-tab-btn" data-tab="loyalty" role="tab" aria-selected="false">
+                <span data-icon="star"></span>
+                <span>Loyalty & Points</span>
+                <span class="tab-count-badge is-gold" id="tabLoyaltyBadge">0 pts</span>
+              </button>
+
+              <button type="button" class="customer-tab-btn" data-tab="addresses" role="tab" aria-selected="false">
+                <span data-icon="pin"></span>
+                <span>Shipping Addresses</span>
+                <span class="tab-count-badge" id="tabAddressesBadge">0</span>
+              </button>
+
+              <button type="button" class="customer-tab-btn" data-tab="audit" role="tab" aria-selected="false">
+                <span data-icon="shield"></span>
+                <span>Audit & Activity</span>
+                <span class="tab-count-badge is-gold" id="tabAuditBadge">0</span>
+              </button>
+            </nav>
+
+            <!-- 1. Orders Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneOrders" role="tabpanel">
+              <div class="panel__head">
+                <h2><span data-icon="bag"></span> Past Orders (<span id="tableOrdersCount">0</span>)</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="customer-orders-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Date</th>
+                      <th>Items</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Total</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersTableBody">
+                    <tr><td colspan="6" class="table-state">Loading customer orders…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 2. Fan Requests Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneFanRequests" role="tabpanel" hidden>
+              <div class="panel__head">
+                <h2><span data-icon="heart"></span> Fan Submissions & Kit Ideas (<span id="fansCount">0</span>)</h2>
+                <a href="fan-requests.html" class="btn btn--sm btn--gold-outline">View All In Fan Requests</a>
+              </div>
+              <div class="customer-fans-grid" id="fansGrid"></div>
+            </section>
+
+            <!-- 3. Coupons & Gifts Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneCoupons" role="tabpanel" hidden>
+              <div class="panel__head">
+                <h2><span data-icon="ticket"></span> Assigned Coupons & Special Discounts</h2>
+                <button type="button" class="btn btn--sm btn--gold" id="openAssignCouponModalBtn">
+                  <span data-icon="ticket"></span> Assign Coupon to User
+                </button>
+              </div>
+              <div id="couponsContainer" style="padding: 16px 0;">
+                <div class="table-state">Loading assigned coupons…</div>
+              </div>
+            </section>
+
+            <!-- 4. Loyalty Club Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneLoyalty" role="tabpanel" hidden>
+              <div class="panel__head">
+                <h2><span data-icon="star"></span> Galácticos VIP & Loyalty Club</h2>
+              </div>
+              
+              <div class="loyalty-dashboard-grid">
+                <article class="loyalty-stat-card">
+                  <span class="loyalty-stat-card__label">Active Points Balance</span>
+                  <strong class="loyalty-stat-card__value is-gold" id="loyaltyBalance">0 pts</strong>
+                  <span class="loyalty-stat-card__sub" id="loyaltyCashValue">≈ $0.00 store value</span>
+                </article>
+
+                <article class="loyalty-stat-card">
+                  <span class="loyalty-stat-card__label">Lifetime Earned Points</span>
+                  <strong class="loyalty-stat-card__value" id="loyaltyLifetime">0 pts</strong>
+                  <span class="loyalty-stat-card__sub">Total earned since registration</span>
+                </article>
+
+                <article class="loyalty-stat-card">
+                  <span class="loyalty-stat-card__label">Loyalty Tier Rank</span>
+                  <strong class="loyalty-stat-card__value" id="loyaltyTierName" style="color: var(--gold);">Bronze Galáctico</strong>
+                  <span class="loyalty-stat-card__sub" id="loyaltyTierDesc">Standard Member</span>
+                </article>
+              </div>
+
+              <!-- Tier Progress Bar -->
+              <div class="loyalty-tier-progress-card">
+                <div class="loyalty-progress-meta">
+                  <span id="tierCurrentPill" class="badge badge--gold">Bronze Rank</span>
+                  <span id="tierNextText" style="font-size: 13px; color: var(--text-dim);">Points towards next VIP rank</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" id="tierProgressFill" style="width: 25%;"></div>
+                </div>
+              </div>
+
+              <!-- How Points Work -->
+              <div class="loyalty-info-box">
+                <div class="loyalty-info-header">
+                  <span data-icon="star" style="color: var(--gold);"></span>
+                  <strong>About Galácticos Club Privileges</strong>
+                </div>
+                <p style="font-size: 13px; color: var(--text-dim); margin: 6px 0 0; line-height: 1.5;">
+                  The customer earns 1 loyalty point for every $1 spent on confirmed purchases, as well as bonus points for participating in kit design competitions and community events. Accumulated points can be converted directly into discount coupons at checkout.
+                </p>
+              </div>
+
+              <!-- Loyalty Points Transactions Table -->
+              <div class="loyalty-transactions-card" style="margin-top: 18px;">
+                <div class="panel__head" style="padding: 0 0 12px; border-bottom: 1px solid var(--border);">
+                  <h3 style="font-size: 15px; display: flex; align-items: center; gap: 8px;">
+                    <span data-icon="receipt"></span> Points History & Ledger (<span id="loyaltyTxCount">0</span>)
+                  </h3>
+                </div>
+                <div class="table-wrap" style="margin-top: 10px;">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Activity / Source</th>
+                        <th style="text-align: right;">Points Delta</th>
+                      </tr>
+                    </thead>
+                    <tbody id="loyaltyTxBody">
+                      <tr><td colspan="4" class="table-state">Loading points transactions…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Shipping Addresses Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneAddresses" role="tabpanel" hidden>
+              <div class="panel__head">
+                <h2><span data-icon="pin"></span> Saved Shipping Addresses (<span id="addressesCount">0</span>)</h2>
+              </div>
+              <div class="customer-addresses-grid" id="addressesGrid">
+                <div class="table-state" style="padding: 14px 0; grid-column: 1 / -1;">Loading addresses…</div>
+              </div>
+            </section>
+
+            <!-- 6. Audit & Activity History Tab Pane -->
+            <section class="card panel customer-tab-pane" id="paneAudit" role="tabpanel" hidden>
+              <div class="panel__head">
+                <h2><span data-icon="shield"></span> Activity & Security Audit Trail (<span id="auditCount">0</span>)</h2>
+                <span class="badge badge--gold"><span data-icon="shield"></span> Managers & Admin Only</span>
+              </div>
+
+              <div id="auditRestrictedNotice" class="notice notice--info" style="margin: 16px 0;" hidden>
+                <span data-icon="alert"></span>
+                <span>Restricted Access: Security activity logs and administrative audit entries are strictly restricted to Store Managers and Administrators.</span>
+              </div>
+
+              <div id="auditTimelineList" class="customer-audit-timeline">
+                <div class="table-state" style="padding: 14px 0;">Loading customer audit trail…</div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Side Column -->
+          <div class="customer-col-side">
+            <!-- Profile Identity Card -->
+            <article class="card panel customer-profile-card">
+              <div class="customer-avatar-wrap" id="avatarWrap"></div>
+              <h2 class="customer-profile-name" id="profileName">Customer</h2>
+              <div class="customer-profile-email" id="profileEmail">—</div>
+              <span class="badge badge--green" id="profileBadge">Active Customer</span>
+
+              <div class="customer-profile-details-list">
+                <div class="customer-detail-row">
+                  <span class="label"><span data-icon="user"></span> User ID</span>
+                  <span class="value" id="detailUserId" style="font-family: monospace; font-size: 11.5px;">—</span>
+                </div>
+                <div class="customer-detail-row">
+                  <span class="label"><span data-icon="phone"></span> Phone</span>
+                  <span class="value" id="detailPhone">—</span>
+                </div>
+                <div class="customer-detail-row">
+                  <span class="label"><span data-icon="clock"></span> Member Since</span>
+                  <span class="value" id="detailCreatedAt">—</span>
+                </div>
+                <div class="customer-detail-row">
+                  <span class="label"><span data-icon="activity"></span> Last Order</span>
+                  <span class="value" id="detailLastActive">—</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Quick Actions & Moderation Card -->
+            <article class="card panel">
+              <div class="panel__head">
+                <h2><span data-icon="settings"></span> Customer Actions</h2>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" class="btn btn--gold-outline" id="sideAssignCouponBtn">
+                  <span data-icon="ticket"></span> Assign Coupon to User
+                </button>
+
+                <div id="bannedReasonBox" class="notice notice--error" style="margin: 0;" hidden>
+                  <strong>Account Banned:</strong>
+                  <span id="bannedReasonText"></span>
+                </div>
+                
+                <button type="button" class="btn btn--outline" id="sideBanBtn" style="color: var(--red); border-color: rgba(255, 90, 95, 0.4);">
+                  <span data-icon="alert"></span> Ban Customer Account
+                </button>
+                <button type="button" class="btn btn--outline" id="sideUnbanBtn" style="color: var(--green); border-color: rgba(61, 220, 132, 0.4);" hidden>
+                  <span data-icon="check"></span> Unban Customer Account
+                </button>
+                <button type="button" class="btn btn--danger-outline" id="sideDeleteBtn" style="color: var(--red);">
+                  <span data-icon="trash"></span> Delete Account Permanently
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer" data-slot="footer"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Assign Coupon Modal ===== -->
+  <dialog class="modal" id="assignCouponModal">
+    <form class="modal__dialog modal__dialog--md" id="assignCouponForm" method="dialog">
+      <div class="modal__head">
+        <h2 style="color: var(--gold); display: flex; align-items: center; gap: 8px;">
+          <span data-icon="ticket"></span> Assign Coupon to Customer
+        </h2>
+        <button type="button" class="icon-btn modal__close" id="closeAssignCouponModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="notice notice--info" style="margin: 0;">
+          Assigning a coupon to <strong id="assignTargetName" style="color: var(--gold);">Customer</strong>. The coupon will be added directly to their account for use at checkout.
+        </div>
+
+        <div class="field">
+          <label for="assignCouponSelect">Select Coupon <span style="color: var(--red);">*</span></label>
+          <select class="input" id="assignCouponSelect" required>
+            <option value="">Loading available coupons…</option>
+          </select>
+        </div>
+
+        <!-- Selected Coupon Preview -->
+        <div id="couponPreviewCard" class="card" style="display: none; padding: 14px; background: var(--surface-2); border-color: rgba(232, 184, 58, 0.3);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <strong id="previewCouponName" style="color: var(--gold); font-size: 15px;">Coupon Name</strong>
+              <div id="previewCouponDesc" style="color: var(--text-dim); font-size: 13px; margin-top: 4px;"></div>
+            </div>
+            <span id="previewCouponDiscount" class="badge badge--green" style="font-weight: 700; font-size: 13px;"></span>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--text-muted);">
+            <span id="previewCouponMin">Min Order: —</span>
+            <span id="previewCouponMax">Max Discount: —</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelAssignCouponBtn">Cancel</button>
+        <button type="submit" class="btn btn--gold" id="confirmAssignCouponBtn">
+          <span data-icon="check"></span> Confirm Assignment
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Ban Reason Modal ===== -->
+  <dialog class="modal" id="banCustomerModal">
+    <form class="modal__dialog modal__dialog--sm" id="banCustomerForm" method="dialog">
+      <div class="modal__head">
+        <h2 style="color: var(--red);">Ban Customer Account</h2>
+        <button type="button" class="icon-btn modal__close" id="closeBanModalBtn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal__body" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="banUserId" />
+        <p style="font-size: 0.9rem; color: var(--text-dim);">
+          Specify the reason for banning this customer account. The customer will not be able to log in or place orders.
+        </p>
+
+        <div class="field">
+          <label for="banReasonText">Ban Reason</label>
+          <textarea class="input" id="banReasonText" rows="3" placeholder="e.g. Fraudulent order attempts, chargebacks..." required></textarea>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" id="cancelBanBtn">Cancel</button>
+        <button type="submit" class="btn btn--danger" id="confirmBanBtn">Confirm Ban</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/customers/customer-details.js"></script>
+</body>
+</html>
